@@ -342,10 +342,28 @@
     .bob-mini.act-spin { animation: spin .8s cubic-bezier(.4,1.4,.5,1); } .bob-mini.act-point, .bob-mini.act-waddle { animation: point .9s ease-in-out; }
   }
 
+
+  .qbanner { width: min(980px, 94vw); display: none; align-items: center; gap: 14px; margin-top: 14px; padding: 10px 18px; border-radius: 16px;
+    background: #fff; color: var(--navy); font-size: clamp(17px, 2vw, 22px); font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  .qbanner.show { display: flex; animation: bannerIn .6s cubic-bezier(.2,1.4,.4,1) both; }
+  .qbanner.show.still { animation: none; }
+  @keyframes bannerIn { from { opacity: 0; transform: translateY(-20px) scale(.95); } to { opacity: 1; transform: none; } }
+  .qbanner .qk { flex: none; background: var(--gold); color: #2a1a00; padding: 4px 12px; border-radius: 8px; font-size: .8em; letter-spacing: 1.5px; text-transform: uppercase; }
+  .qbanner .sym { font-size: 1.1em; animation: none; }
+  .chip .sym, .qbanner .sym { animation: none !important; }
+  @media (max-width: 760px) { .qbanner { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 16px; } }
+  .chips { display: flex; gap: 18px; justify-content: center; font-size: clamp(26px, 3vw, 34px); font-weight: 600; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 14px; border: 2px solid; }
+  .chip.bigc { border-color: #4fc3ff; background: rgba(79,195,255,.12); } .chip.smallc { border-color: #ff8a5c; background: rgba(255,138,92,.12); }
+  .chip em { font-style: normal; font-size: .55em; padding: 3px 9px; border-radius: 7px; color: #fff; }
+  .chip.bigc em { background: #1e8fe0; } .chip.smallc em { background: #f0682e; }
+  .step-k { font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .foot { flex-direction: column; align-items: center; }
+
   /* bar model */
   .bars { position: relative; display: grid; gap: 14px; padding-right: 90px; width: min(560px, 100%); margin: 4px auto; }
   .brow { display: flex; align-items: center; gap: 12px; }
-  .blbl { flex: none; width: 96px; white-space: nowrap; text-align: right; font-size: 20px; font-weight: 600; }
+  .blbl { flex: none; width: 118px; white-space: nowrap; text-align: right; font-size: 20px; font-weight: 600; }
   .blbl.s { color: #ffb08a; } .blbl.b { color: #7fd4ff; }
   .bar { position: relative; flex: none; height: 50px; width: 300px; border-radius: 8px; display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #0b2a66; transform-origin: left; }
   .bar.s { background: linear-gradient(180deg, #ffc3a3, #ff9a6b); } .bar.b { background: linear-gradient(180deg, #a8e3ff, #5cc4ff); }
@@ -378,7 +396,7 @@
   @keyframes shine { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
   .lbl { display: inline-block; font-size: .45em; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-left: .25em; vertical-align: middle; }
   .lbl.big { background: #1e8fe0; } .lbl.small { background: #f0682e; }
-  @media (max-width: 760px) { .bars { padding-right: 84px; } .bars .brace { right: 52px !important; } .blbl { width: 74px; font-size: 16px; } .bar, .extra { height: 40px; } .bar { width: 150px; } .extra { width: 56px; } .brace { right: 22px; } .brace .tot { font-size: 26px; left: 28px; } }
+  @media (max-width: 760px) { .bars { padding-right: 84px; } .bars .brace { right: 52px !important; } .blbl { width: 86px; font-size: 16px; } .bar, .extra { height: 40px; } .bar { width: 150px; } .extra { width: 56px; } .brace { right: 22px; } .brace .tot { font-size: 26px; left: 28px; } }
 
   @media (max-width: 760px) {
     .cols { grid-template-columns: 1fr; gap: 18px; }
@@ -421,6 +439,7 @@
 
   <section class="lesson" aria-live="polite">
     <div class="progress"><i id="bar"></i></div>
+    <div class="qbanner" id="qbanner"><span class="qk">Question</span><span class="qt"><i class="sym star">⭐</i> + <i class="sym ball">⚽</i> = 12 &nbsp;·&nbsp; <i class="sym star">⭐</i> − <i class="sym ball">⚽</i> = 2 &nbsp;·&nbsp; Find the numbers for <i class="sym star">⭐</i> and <i class="sym ball">⚽</i></span></div>
     <div class="frame" id="frame"></div>
     <div class="guide" id="guide"><img id="tutorImg" src="/assets/penguin.webp" alt="Bob the penguin tutor"></div>
     <div class="board" id="board">
@@ -474,27 +493,24 @@
       { scene: 'sd', act: 'cheer', say: "2 left over! 5 − 3 = 2. The difference is 2!",
         add: ['R', '<div class="big">5 − 3 = <span class="ans gold">2</span></div>'], spark: true },
       { scene: 'mys', act: 'spin', say: "Let's say I have 2 mystery numbers: a star and a ball.",
-        add: ['L', '<div class="title">Mystery Numbers</div>'], extra: ['L', '<div class="mcards"><div class="mcard star-c"><span class="sym star">⭐</span><div><b>Star</b><small>= ?</small></div><em class="role">BIG</em></div><div class="mcard ball-c"><span class="sym ball">⚽</span><div><b>Ball</b><small>= ?</small></div><em class="role">SMALL</em></div></div>', 'fade'] },
+        add: ['L', '<div class="title">Mystery Numbers</div>'], extra: ['L', '<div class="mcards"><div class="mcard star-c"><span class="sym star">⭐</span><div><b>Star</b><small>= ?</small></div><em class="role">BIGGER</em></div><div class="mcard ball-c"><span class="sym ball">⚽</span><div><b>Ball</b><small>= ?</small></div><em class="role">SMALLER</em></div></div>', 'fade'] },
       { scene: 'mys', act: 'point', say: "If I add them up, I get 12. That's the sum!",
         add: ['R', '<div class="clue"><div class="big">' + B + ' + ' + O + ' = <span class="ans gold">12</span></div></div>'], spark: true },
       { scene: 'mys', act: 'point', say: "If I take star minus ball, I get 2. That's the difference!",
         add: ['R', '<div class="clue"><div class="big">' + B + ' − ' + O + ' = <span class="ans gold">2</span></div></div>'], spark: true },
-      { scene: 'mys', act: 'hop', say: "Star minus ball is 2, so the star must be the bigger number!",
-        add: ['L', '<div class="note2">Big − Small = 2</div>'], flag: 'roles' },
-      { scene: 'mys', act: 'cheer', say: "This is a Sum and Difference Problem!",
+      { scene: 'mys', act: 'cheer', say: "This is what we call a Sum and Difference Problem!",
         add: ['F', '<div class="title gold" style="font-size:clamp(26px,3.2vw,36px)">Sum and Difference Problem</div>'] },
-      { scene: 'q', act: 'waddle', say: "Let's try a question!",
-        add: ['C', '<div class="title">Question</div>'] },
-      { scene: 'q', act: 'point', say: "Two numbers add up to 12.",
-        add: ['C', '<div class="qline">Two numbers add up to <span class="gold">12</span>.</div>'] },
-      { scene: 'q', act: 'point', say: "One number is 2 more than the other.",
-        add: ['C', '<div class="qline">One number is <span class="gold">2 more</span> than the other.</div>'] },
-      { scene: 'q', act: 'hop', say: "What is the smaller number?",
-        add: ['C', '<div class="qline ask">What is the smaller number?</div>'] },
-      { scene: 'bar', act: 'spin', say: "Let's draw bars! This is the small number.",
-        add: ['C', '<div class="title" style="font-size:clamp(24px,3vw,32px)">What is the smaller number?</div>'], bar: 1, focus: '.smallrow .bar' },
-      { scene: 'bar', act: 'point', say: "This is the big number.", bar: 2, focus: '.bigrow .bar' },
-      { scene: 'bar', act: 'point', say: "Big is 2 more, so it has an extra 2.", bar: 3, focus: '.extra' },
+      { scene: 'mys', act: 'point', say: "Now, I want you to find the numbers for the star and the ball!", q: true, focus: '#qbanner' },
+      { scene: 'sol', act: 'spin', say: "Let's solve it together, step by step, with pictures!",
+        add: ['C', '<div class="title gold">Solution</div>'] },
+      { scene: 'sol', act: 'point', say: "Firstly, let's find out which number is bigger.",
+        add: ['C', '<div class="step-k">Step 1 · Which is bigger?</div>'], extra: ['C', '<div class="big">' + B + ' − ' + O + ' = <span class="ans gold">2</span></div>', 'write'], focus: '.big' },
+      { scene: 'sol', act: 'hop', say: "Star minus ball is 2, so the star must be the bigger number!",
+        add: ['C', '<div class="chips"><span class="chip bigc">' + B + '<em>BIGGER</em></span><span class="chip smallc">' + O + '<em>SMALLER</em></span></div>', 'fade'] },
+      { scene: 'bar', act: 'spin', say: "Next, let's draw bars. This is the ball, the smaller number.",
+        add: ['C', '<div class="step-k">Step 2 · Draw bars</div>'], bar: 1, focus: '.smallrow .bar' },
+      { scene: 'bar', act: 'point', say: "This is the star, the bigger number.", bar: 2, focus: '.bigrow .bar' },
+      { scene: 'bar', act: 'point', say: "The star is 2 more, so its bar has an extra 2.", bar: 3, focus: '.extra' },
       { scene: 'bar', act: 'hop', say: "Together, they make 12.", bar: 4, focus: '.brace' },
       { scene: 'bar', act: 'point', say: "Take the extra 2 away. 12 − 2 = 10 left.", bar: 5, focus: '.brace' },
       { scene: 'bar', act: 'spin', say: "Now the two bars are equal. 10 ÷ 2 = 5, so each bar is 5!", bar: 6, focus: '.bigrow .bar' },
@@ -524,8 +540,8 @@
       var el = slot.querySelector('.bars');
       if (!el) {
         el = document.createElement('div'); el.className = 'bars';
-        el.innerHTML = '<div class="brow smallrow"><span class="blbl s">⚽ small</span><div class="bar s"><span class="v">?</span></div></div>' +
-          '<div class="brow bigrow"><span class="blbl b">⭐ big</span><div class="bar b"><span class="v">?</span></div><div class="extra">2</div><span class="bigtot">= 7</span></div>' +
+        el.innerHTML = '<div class="brow smallrow"><span class="blbl s">⚽ smaller</span><div class="bar s"><span class="v">?</span></div></div>' +
+          '<div class="brow bigrow"><span class="blbl b">⭐ bigger</span><div class="bar b"><span class="v">?</span></div><div class="extra">2</div><span class="bigtot">= 7</span></div>' +
           '<div class="brace"><span class="tot">12</span></div>';
         slot.appendChild(el);
       }
@@ -548,11 +564,12 @@
     var guide = document.getElementById('guide'), lessonEl = document.querySelector('.lesson');
     var frame = document.getElementById('frame'), boardEl = document.getElementById('board');
     function focusOn(st) {
-      var t = st.focus ? sceneEl.querySelector(st.focus) : null;
+      var t = st.focus ? (st.focus.charAt(0) === '#' ? document.querySelector(st.focus) : sceneEl.querySelector(st.focus)) : null;
       if (!t) { var all = sceneEl.querySelectorAll('.ln'); t = all[all.length - 1]; if (t && t.firstElementChild) t = t.firstElementChild; }
       if (!t) { frame.classList.remove('on'); return; }
       var lr = lessonEl.getBoundingClientRect(), r = t.getBoundingClientRect(), br = boardEl.getBoundingClientRect();
       if (t.classList.contains('brace')) { var to = t.querySelector('.tot'), rr = r.left + to.offsetLeft + to.offsetWidth + 4; r = { left: r.left, top: r.top, right: rr, bottom: r.bottom, width: rr - r.left, height: r.height }; }
+      if (t.offsetWidth > r.width + 2 || t.offsetHeight > r.height + 2) { r = { left: r.left, top: r.top, width: Math.max(r.width, t.offsetWidth), height: Math.max(r.height, t.offsetHeight) }; r.right = r.left + r.width; r.bottom = r.top + r.height; }
       var pad = 10;
       frame.style.left = (r.left - lr.left - pad) + 'px'; frame.style.top = (r.top - lr.top - pad) + 'px';
       frame.style.width = (r.width + pad * 2) + 'px'; frame.style.height = (r.height + pad * 2) + 'px';
@@ -587,6 +604,9 @@
       gen++; var g = gen;
       var st = steps[i];
       bar.style.width = ((i + 1) / steps.length * 100) + '%';
+      var qb = document.getElementById('qbanner'), qStart = steps.findIndex(function (x) { return x.q; });
+      var wantQ = i >= qStart && st.scene !== 'end';
+      if (wantQ && !qb.classList.contains('show')) { qb.className = 'qbanner show'; } else if (wantQ) { qb.classList.add('still'); } else qb.className = 'qbanner';
       back.disabled = i === 0;
       next.textContent = i === steps.length - 1 ? 'Finish' : 'Continue';
       if (forward && st.scene === curScene && shown === i - 1) { addStep(st, true); }
