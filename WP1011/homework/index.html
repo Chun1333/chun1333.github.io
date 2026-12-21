@@ -140,6 +140,17 @@ body:before{content:'';position:fixed;inset:0;border:14px solid #c9ced8;border-r
 @keyframes gl2{50%{box-shadow:0 0 14px 4px #ffc937}}
 .cf{position:fixed;top:-10px;width:10px;height:14px;z-index:99;animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+
+.fb{background:transparent!important;pointer-events:none;justify-content:flex-end;align-items:stretch;padding:12px;overflow:hidden}
+.fbcard{pointer-events:auto;max-width:480px!important;display:flex;flex-direction:column;max-height:calc(100vh - 24px);animation:slideR .3s ease-out}
+@keyframes slideR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.fbbody{overflow:auto;flex:1}
+.fbfoot{display:flex;gap:12px;justify-content:center;padding:12px 16px;border-top:2px solid #eef0f5;background:#fff}
+.fbfoot .next{margin:0;flex:1}
+.fbfoot .teachbtn{margin:0;flex:1;font-size:20px;padding:12px 18px;border-radius:10px;justify-content:center;background:#2c70ae}
+body.side .qarea{margin-right:504px;max-width:none;width:auto}
+body.side .opt{min-height:120px}
+@media(max-width:900px){.fb{align-items:flex-end;padding:0}.fbcard{max-width:none!important;max-height:62vh;border-radius:16px 16px 0 0}body.side .qarea{margin-right:0;padding-bottom:62vh}@keyframes slideR{from{transform:translateY(60px)}}}
 </style>
 </head>
 <body>
@@ -185,9 +196,9 @@ body:before{content:'';position:fixed;inset:0;border:14px solid #c9ced8;border-r
 
 <div class="fb" id="fb"><div class="fbcard">
   <div class="fbhead" id="fbhead"></div>
-  <div class="fbbody"><div class="again" id="again" style="display:none">📖 Read the solution carefully!</div>
-    <div class="lab">Answer explanation</div><button class="teachbtn" id="teachBtn" onclick="teach()">🐧 Teach me</button><div class="teach" id="teach"><img id="bob" src="/assets/penguin.webp" alt="Bob"><div class="bub"><span id="bubtxt"></span><button class="nx" id="bubnx" onclick="teachNext()">Next ▶</button></div></div><div id="sol"></div>
-    <button class="next" onclick="next()">Next ➜</button></div>
+  <div class="fbbody"><div id="again" style="display:none"></div>
+    <div class="lab">Answer explanation</div><div class="teach" id="teach"><img id="bob" src="/assets/penguin.webp" alt="Bob"><div class="bub"><span id="bubtxt"></span><button class="nx" id="bubnx" onclick="teachNext()">Next ▶</button></div></div><div id="sol"></div></div>
+  <div class="fbfoot"><button class="next" onclick="next()">Next ➜</button><button class="teachbtn" id="teachBtn" onclick="teach()">🐧 Teach me</button></div>
 </div></div>
 <div class="zoom" id="zoom" onclick="this.style.display='none'"><img id="zimg"></div>
 
@@ -229,10 +240,10 @@ function pick(btn,oi){
   setTimeout(()=>{
     const h=$('fbhead');h.className='fbhead '+(ok?'ok':'no');
     h.innerHTML=ok?`<span>${['Correct! 🎉','Awesome! ⭐','You got it! 💪'][Math.random()*3|0]}</span><span>+${tries[cur]===1?1000:400}</span>`:`<span>Not quite — answer: ${q.opts[q.ans]}</span>`;
-    $('again').style.display=ok?'none':'';$('sol').innerHTML=solHTML(q.sol);stopTeach();$('teach').classList.remove('on');$('teachBtn').style.display='';$('fb').classList.add('on');$('fb').scrollTop=0;
+    $('again').style.display=ok?'none':'';$('sol').classList.remove('teaching','all');$('sol').innerHTML=solHTML(q.sol);stopTeach();$('teach').classList.remove('on');$('teachBtn').style.display=ok?'none':'';$('fb').classList.add('on');document.body.classList.add('side');$('fb').scrollTop=0;
   },600);
 }
-function next(){stopTeach();$('fb').classList.remove('on');locked=false;if(!queue.length)return finish();render()}
+function next(){stopTeach();$('fb').classList.remove('on');document.body.classList.remove('side');locked=false;if(!queue.length)return finish();render()}
 function finish(){
   const acc=Math.round(firstRight/DATA.length*100),mins=Math.round((Date.now()-startTime)/60000);
   $('ring').style.background=`conic-gradient(#00c985 ${acc}%,rgba(255,255,255,.15) 0)`;$('acc').textContent=acc+'%';
