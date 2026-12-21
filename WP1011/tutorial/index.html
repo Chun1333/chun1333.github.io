@@ -402,6 +402,8 @@
   .seg { flex: none; height: 56px; display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #0b2a66; border: 2px solid rgba(11,42,102,.35); margin-left: -2px; transform-origin: left; }
   .seg:first-child { margin-left: 0; border-radius: 8px 0 0 8px; } .seg:last-child { border-radius: 0 8px 8px 0; } .seg:only-child { border-radius: 8px; }
   .seg.o { background: linear-gradient(180deg, #ffc3a3, #ff9a6b); } .seg.c { background: linear-gradient(180deg, #a8e3ff, #5cc4ff); }
+  .seg.m { background: transparent; border: 3px dashed rgba(255,255,255,.75); color: #fff; }
+  .seg.g { background: linear-gradient(180deg, #a6efb4, #4fcf6d); }
   .seg.x { background: transparent; border: 3px dashed var(--gold); color: var(--gold); }
   .seg.nw { animation: barGrow 1.3s cubic-bezier(.3,1.2,.5,1) both; }
   .bmrow.nw .bml { animation: fadeUp .7s both; }
@@ -585,17 +587,17 @@
       { scene: 'q2', act: 'cheer', say: "Misty has 1 bar, so Misty has 4 marbles!",
         add: ['C', '<div class="answer gold">Answer: 4</div>'], spark: false },
       { scene: 'q3', act: 'waddle', say: "Here's one more question!",
-        add: ['Q', '<div class="qtext"><span class="qk2">Question 3</span><span>Jinx has 6 cars.</span><span>Chip has 2 more cars than Jinx.</span><span class="ask">How many cars do they have together?</span></div>', 'fade'], focus: '.qtext' },
-      { scene: 'q3', act: 'point', say: "Jinx has 6 cars. Let's draw Jinx's bar.",
-        add: ['C', '<div class="step-k">Draw bars</div>'], model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c', nw: true }], nw: true }] }, focus: '.bmrow.r0', focusDelay: 1500 },
-      { scene: 'q3', act: 'point', say: "Chip has 2 more than Jinx, so Chip has 6, plus 2 more.",
-        model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c' }] }, { label: 'Chip', segs: [{ v: '6', w: 200, c: 'c', nw: true }, { v: '2', w: 70, c: 'o', nw: true, d: 2.2 }], nw: true }] }, focus: '.bmrow.r1', focusDelay: 3800 },
-      { scene: 'q3', act: 'hop', say: "6 + 2 = 8. Chip has 8 cars.",
-        model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c' }] }, { label: 'Chip', segs: [{ v: '6', w: 200, c: 'c' }, { v: '2', w: 70, c: 'o' }] }] }, focus: '.bmrow.r1', focusDelay: 300 },
-      { scene: 'q3', act: 'spin', say: "Now add the two together: 6 + 8 = 14.",
-        model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c' }] }, { label: 'Chip', segs: [{ v: '6', w: 200, c: 'c' }, { v: '2', w: 70, c: 'o' }] }], brace: '14', braceNw: true }, focus: '.brace', focusDelay: 1500 },
-      { scene: 'q3', act: 'cheer', say: "Together, they have 14 cars!",
-        add: ['C', '<div class="answer gold">Answer: 14</div>'] },
+        add: ['Q', '<div class="qtext"><span class="qk2">Question 3</span><span>Pearl has 9 stickers.</span><span>Bonnie has 3 fewer than Pearl.</span><span>Bruce has 5 more than Bonnie.</span><span class="ask">How many stickers does Bruce have?</span></div>', 'fade'], focus: '.qtext' },
+      { scene: 'q3', act: 'point', say: "Pearl has 9 stickers. Let's draw Pearl's bar.",
+        add: ['C', '<div class="step-k">Draw bars</div>'], model: { rows: [{ label: 'Pearl', segs: [{ v: '9', w: 270, c: 'c', nw: true }], nw: true }] }, focus: '.bmrow.r0', focusDelay: 1500 },
+      { scene: 'q3', act: 'point', say: "Bonnie has 3 fewer than Pearl, so Bonnie's bar is shorter. It is missing 3.",
+        model: { rows: [{ label: 'Pearl', segs: [{ v: '9', w: 270, c: 'c' }] }, { label: 'Bonnie', segs: [{ v: '?', w: 180, c: 'o', nw: true }, { v: '3', w: 90, c: 'm', nw: true, d: 2.2 }], nw: true }] }, focus: '.bmrow.r1', focusDelay: 3800 },
+      { scene: 'q3', act: 'hop', say: "9 − 3 = 6. Bonnie has 6 stickers.",
+        model: { rows: [{ label: 'Pearl', segs: [{ v: '9', w: 270, c: 'c' }] }, { label: 'Bonnie', segs: [{ v: '6', w: 180, c: 'o', pop: true }, { v: '3', w: 90, c: 'm' }] }] }, focus: '.bmrow.r1', focusDelay: 600 },
+      { scene: 'q3', act: 'point', say: "Bruce has 5 more than Bonnie, so Bruce is the same as Bonnie, plus 5 more.",
+        model: { rows: [{ label: 'Pearl', segs: [{ v: '9', w: 270, c: 'c' }] }, { label: 'Bonnie', segs: [{ v: '6', w: 180, c: 'o' }, { v: '3', w: 90, c: 'm' }] }, { label: 'Bruce', segs: [{ v: '6', w: 180, c: 'o', nw: true }, { v: '5', w: 150, c: 'g', nw: true, d: 2.2 }], nw: true }] }, focus: '.bmrow.r2', focusDelay: 3800 },
+      { scene: 'q3', act: 'cheer', say: "6 + 5 = 11. Bruce has 11 stickers!",
+        add: ['C', '<div class="answer gold">Answer: 11</div>'] },
       { scene: 'end', act: 'cheer', say: "Great job today! 🎉 You may now start doing our quiz for practice.",
         add: ['C', '<div class="endcard"><div class="big1">Well done! 🎉</div><div class="sub">You may start doing our quiz for practice.</div></div>', 'fade'] }
     ];
