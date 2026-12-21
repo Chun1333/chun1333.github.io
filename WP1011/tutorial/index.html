@@ -417,6 +417,10 @@
 
   .introc { min-height: 340px; justify-content: center; }
   .controls { align-items: center; }
+  .toprow { width: min(980px, 94vw); display: flex; align-items: center; gap: 12px; }
+  .toprow .progress { flex: 1; width: auto; }
+  .voicebtn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 20px; cursor: pointer; }
+  .voicebtn.off { opacity: .55; }
   /* bar model */
   .bars { position: relative; display: grid; gap: 14px; padding-right: 90px; width: min(560px, 100%); margin: 4px auto; }
   .brow { display: flex; align-items: center; gap: 12px; }
@@ -495,7 +499,7 @@
 
 
   <section class="lesson" aria-live="polite">
-    <div class="progress"><i id="bar"></i></div>
+    <div class="toprow"><div class="progress"><i id="bar"></i></div><button class="voicebtn" id="voiceBtn" type="button" aria-label="Turn Bob's voice off">🔊</button></div>
     <div class="qbanner" id="qbanner"><span class="qk">Question</span><span class="qt"><i class="sym star">⭐</i> + <i class="sym ball">⚽</i> = 12 &nbsp;·&nbsp; <i class="sym star">⭐</i> − <i class="sym ball">⚽</i> = 2 &nbsp;·&nbsp; Find the numbers for <i class="sym star">⭐</i> and <i class="sym ball">⚽</i></span></div>
     <div class="frame" id="frame"></div>
     <div class="guide" id="guide"><img id="tutorImg" src="/assets/penguin.webp" alt="Bob the penguin tutor"></div>
@@ -714,6 +718,22 @@
         else if (kind === 'win') { [523, 659, 784, 1047, 1319].forEach(function (f, k) { tone(f, k * 0.1, 0.3, 'triangle', 0.13); }); tone(1568, 0.55, 0.5, 'sine', 0.1); }
       } catch (e) {}
     }
+
+    var voice = new Audio(), voiceOn = true, nextVoice = new Audio();
+    voice.preload = 'auto';
+    function vsrc(k) { return 'voice/' + (k < 9 ? '0' : '') + (k + 1) + '.mp3'; }
+    function speak(k) {
+      try { voice.pause(); } catch (e) {}
+      if (!voiceOn) return;
+      voice.src = vsrc(k); voice.currentTime = 0;
+      var pr = voice.play(); if (pr && pr.catch) pr.catch(function () {});
+      if (k + 1 < steps.length) { nextVoice.src = vsrc(k + 1); nextVoice.preload = 'auto'; }
+    }
+    document.getElementById('voiceBtn').addEventListener('click', function () {
+      voiceOn = !voiceOn; this.textContent = voiceOn ? '🔊' : '🔇'; this.classList.toggle('off', !voiceOn);
+      this.setAttribute('aria-label', voiceOn ? "Turn Bob's voice off" : "Turn Bob's voice on");
+      if (voiceOn && shown >= 0) speak(shown); else voice.pause();
+    });
     var shown = -1, curScene = null, gen = 0;
     function buildScene(i, animateLast) {
       var name = steps[i].scene;
@@ -749,7 +769,7 @@
       setTimeout(function () { if (g === gen) focusOn(st); }, st.focusDelay || (st.bar ? 1500 : ((curScene && steps[i].scene !== (i > 0 ? steps[i - 1].scene : null)) ? 450 : 120)));
       if (st.spark) setTimeout(function () { if (g !== gen) return; var t = sceneEl.querySelectorAll('.ans'); if (t.length) sparkle(t[t.length - 1]); sfx('chime'); }, 1300);
       if (i === steps.length - 1) { confetti(); setTimeout(function () { if (g === gen) sfx('win'); }, 300); }
-      type(st.say, g);
+      type(st.say, g); speak(i);
     }
 
     var typing = null;
@@ -791,7 +811,7 @@
       sfx('click');
       if (typing) { clearInterval(typing); typing = null; line.textContent = steps[shown].say; done(); return; }
       if (shown < steps.length - 1) goTo(shown + 1, true);
-      else { document.body.classList.remove('in-lesson'); window.scrollTo(0, 0); }
+      else { voice.pause(); document.body.classList.remove('in-lesson'); window.scrollTo(0, 0); }
     });
     back.addEventListener('click', function () { sfx('back'); if (shown > 0) goTo(shown - 1, false); });
     document.getElementById('learn').addEventListener('click', function () {
