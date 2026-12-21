@@ -391,6 +391,28 @@
   .bars.anim-23 .extra { animation: extraSlow 1.8s 2.2s ease-out both; }
   @keyframes extraSlow { 0% { opacity: 0; transform: translateX(-40px) scale(.8); } 60% { opacity: 1; transform: scale(1.12); } 100% { transform: none; } }
 
+
+  /* generic bar models for extra questions */
+  .qtext { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; line-height: 1.3; text-align: left; max-width: 380px; }
+  .qtext .ask { color: var(--gold); font-weight: 600; }
+  .bm { position: relative; display: grid; gap: 16px; padding-right: 84px; width: max-content; max-width: 100%; margin: 6px auto; }
+  .bmrow { display: flex; align-items: center; gap: 12px; }
+  .bml { width: 74px; text-align: right; font-size: 22px; font-weight: 600; color: #e8f0ff; flex: none; }
+  .bmsegs { display: flex; }
+  .seg { flex: none; height: 56px; display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #0b2a66; border: 2px solid rgba(11,42,102,.35); margin-left: -2px; transform-origin: left; }
+  .seg:first-child { margin-left: 0; border-radius: 8px 0 0 8px; } .seg:last-child { border-radius: 0 8px 8px 0; } .seg:only-child { border-radius: 8px; }
+  .seg.o { background: linear-gradient(180deg, #ffc3a3, #ff9a6b); } .seg.c { background: linear-gradient(180deg, #a8e3ff, #5cc4ff); }
+  .seg.x { background: transparent; border: 3px dashed var(--gold); color: var(--gold); }
+  .seg.nw { animation: barGrow 1.3s cubic-bezier(.3,1.2,.5,1) both; }
+  .bmrow.nw .bml { animation: fadeUp .7s both; }
+  .bm .brace { right: 22px; } .bm .brace .tot { left: 30px; }
+  .bm .brace.nw { animation: braceIn 1.2s ease-out both; } .bm .brace.nw .tot { animation: ansPop .8s 1s cubic-bezier(.2,1.7,.4,1) both; }
+  .seg.pop span { display: inline-block; animation: ansPop .7s .2s cubic-bezier(.2,1.7,.4,1) both; }
+  .endcard { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 40px; }
+  .endcard .big1 { font-size: clamp(40px, 5vw, 60px); font-weight: 600; color: var(--gold); }
+  .endcard .sub { font-size: clamp(24px, 3vw, 34px); font-weight: 600; }
+  @media (max-width: 760px) { .bm { zoom: .72; } .qtext { font-size: 20px; } }
+
   /* bar model */
   .bars { position: relative; display: grid; gap: 14px; padding-right: 90px; width: min(560px, 100%); margin: 4px auto; }
   .brow { display: flex; align-items: center; gap: 12px; }
@@ -547,12 +569,39 @@
       { scene: 'sol', act: 'spin', say: "Now the two bars are equal. The 2 equal bars make 10, so each bar is 5!", bar: 6, focus: '.bigrow .bar' },
       { scene: 'sol', act: 'cheer', say: "So the ball is 5!", bar: 7, focus: '.smallrow .bar' },
       { scene: 'sol', act: 'point', say: "Give the star its extra 2 back. 5 + 2 = 7. Star = 7!", bar: 8, focus: '.bigrow' },
-      { scene: 'sol', act: 'cheer', say: "So, ball = 5 and star = 7. Great job! 🎉", bar: 9,
+      { scene: 'sol', act: 'cheer', say: "So, ball = 5 and star = 7. Well done!", bar: 9,
         add: ['C', '<div class="answer gold"><span class="sym ball">⚽</span> = 5&nbsp;&nbsp;&nbsp;<span class="sym star">⭐</span> = 7</div>'] },
+      { scene: 'q2', act: 'waddle', say: "Let's try another question!",
+        add: ['Q', '<div class="qtext"><span class="qk2">Question 2</span><span>Bruce has twice as many marbles as Misty.</span><span>Together they have 12 marbles.</span><span class="ask">How many marbles does Misty have?</span></div>', 'fade'], focus: '.qtext' },
+      { scene: 'q2', act: 'point', say: "Twice as many means 2 equal bars. Let's draw Misty first: 1 bar.",
+        add: ['C', '<div class="step-k">Draw bars</div>'], model: { rows: [{ label: 'Misty', segs: [{ v: '?', w: 110, c: 'c', nw: true }], nw: true }] }, focus: '.bmrow.r0', focusDelay: 1500 },
+      { scene: 'q2', act: 'point', say: "Bruce has twice as many, so Bruce gets 2 bars, the same size as Misty's.",
+        model: { rows: [{ label: 'Misty', segs: [{ v: '?', w: 110, c: 'c' }] }, { label: 'Bruce', segs: [{ v: '?', w: 110, c: 'o', nw: true }, { v: '?', w: 110, c: 'o', nw: true, d: 1.3 }], nw: true }] }, focus: '.bmrow.r1', focusDelay: 2700 },
+      { scene: 'q2', act: 'hop', say: "Together they have 12 marbles.",
+        model: { rows: [{ label: 'Misty', segs: [{ v: '?', w: 110, c: 'c' }] }, { label: 'Bruce', segs: [{ v: '?', w: 110, c: 'o' }, { v: '?', w: 110, c: 'o' }] }], brace: '12', braceNw: true }, focus: '.brace', focusDelay: 1500 },
+      { scene: 'q2', act: 'spin', say: "Count the bars: 1, 2, 3. The 3 equal bars make 12, so each bar is 4!",
+        model: { rows: [{ label: 'Misty', segs: [{ v: '4', w: 110, c: 'c', pop: true }] }, { label: 'Bruce', segs: [{ v: '4', w: 110, c: 'o', pop: true }, { v: '4', w: 110, c: 'o', pop: true }] }], brace: '12' }, focus: '.bm', focusDelay: 900 },
+      { scene: 'q2', act: 'cheer', say: "Misty has 1 bar, so Misty has 4 marbles!",
+        add: ['C', '<div class="answer gold">Answer: 4</div>'], spark: false },
+      { scene: 'q3', act: 'waddle', say: "Here's one more question!",
+        add: ['Q', '<div class="qtext"><span class="qk2">Question 3</span><span>Jinx has 6 cars.</span><span>Chip has 2 more cars than Jinx.</span><span class="ask">How many cars do they have together?</span></div>', 'fade'], focus: '.qtext' },
+      { scene: 'q3', act: 'point', say: "Jinx has 6 cars. Let's draw Jinx's bar.",
+        add: ['C', '<div class="step-k">Draw bars</div>'], model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c', nw: true }], nw: true }] }, focus: '.bmrow.r0', focusDelay: 1500 },
+      { scene: 'q3', act: 'point', say: "Chip has 2 more than Jinx, so Chip has 6, plus 2 more.",
+        model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c' }] }, { label: 'Chip', segs: [{ v: '6', w: 200, c: 'c', nw: true }, { v: '2', w: 70, c: 'o', nw: true, d: 2.2 }], nw: true }] }, focus: '.bmrow.r1', focusDelay: 3800 },
+      { scene: 'q3', act: 'hop', say: "6 + 2 = 8. Chip has 8 cars.",
+        model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c' }] }, { label: 'Chip', segs: [{ v: '6', w: 200, c: 'c' }, { v: '2', w: 70, c: 'o' }] }] }, focus: '.bmrow.r1', focusDelay: 300 },
+      { scene: 'q3', act: 'spin', say: "Now add the two together: 6 + 8 = 14.",
+        model: { rows: [{ label: 'Jinx', segs: [{ v: '6', w: 200, c: 'c' }] }, { label: 'Chip', segs: [{ v: '6', w: 200, c: 'c' }, { v: '2', w: 70, c: 'o' }] }], brace: '14', braceNw: true }, focus: '.brace', focusDelay: 1500 },
+      { scene: 'q3', act: 'cheer', say: "Together, they have 14 cars!",
+        add: ['C', '<div class="answer gold">Answer: 14</div>'] },
+      { scene: 'end', act: 'cheer', say: "Great job today! 🎉 You may now start doing our quiz for practice.",
+        add: ['C', '<div class="endcard"><div class="big1">Well done! 🎉</div><div class="sub">You may start doing our quiz for practice.</div></div>', 'fade'] }
     ];
 
     function layout(name) {
       if (name === 'sd') return '<div class="cols"><div class="col" data-slot="L"></div><div class="divider"></div><div class="col" data-slot="R"></div></div>';
+      if (name === 'q2' || name === 'q3') return '<div class="cols solve"><div class="col qcol" data-slot="Q"></div><div class="divider"></div><div class="col" data-slot="C"></div></div>';
       if (name === 'sol') return '<div class="cols solve"><div class="col qcol" data-slot="Q"></div><div class="divider"></div><div class="col" data-slot="C"></div></div>';
       if (name === 'mys') return '<div class="cols"><div class="col" data-slot="L"></div><div class="divider"></div><div class="col" data-slot="R"></div></div><div class="foot" data-slot="F"></div>';
       return '<div class="center" data-slot="C"></div>';
@@ -579,7 +628,24 @@
       el.querySelector('.tot').textContent = (stage >= 5 && stage < 8) ? '10' : '12';
       el.querySelectorAll('.v').forEach(function (v) { v.textContent = stage >= 6 ? '5' : '?'; });
     }
+    function renderModel(m, animate) {
+      var slot = sceneEl.querySelector('[data-slot="C"]');
+      var h = '<div class="bm">';
+      m.rows.forEach(function (r, ri) {
+        h += '<div class="bmrow r' + ri + (animate && r.nw ? ' nw' : '') + '"><span class="bml">' + r.label + '</span><div class="bmsegs">';
+        r.segs.forEach(function (g) {
+          var cls = 'seg ' + g.c + (animate && g.nw ? ' nw' : '') + (animate && g.pop ? ' pop' : '');
+          h += '<div class="' + cls + '" style="width:' + g.w + 'px' + (g.d ? ';animation-delay:' + g.d + 's' : '') + '"><span>' + g.v + '</span></div>';
+        });
+        h += '</div></div>';
+      });
+      if (m.brace) h += '<div class="brace' + (animate && m.braceNw ? ' nw' : '') + '"><span class="tot">' + m.brace + '</span></div>';
+      h += '</div>';
+      var old = slot.querySelector('.bm');
+      if (old) old.outerHTML = h; else slot.insertAdjacentHTML('beforeend', h);
+    }
     function addStep(st, animate) {
+      if (st.model && !st.add) renderModel(st.model, animate);
       if (st.clear) { var cs = sceneEl.querySelector('[data-slot="C"]'); if (cs) cs.innerHTML = ''; }
       if (st.flag) setTimeout(function () { sceneEl.classList.add(st.flag); }, animate ? 400 : 0);
       if (st.bar && st.bar > 1) renderBars(st.bar, animate, st.barAnim);
@@ -590,6 +656,7 @@
         if (st.extra[3]) put(st.extra[0], st.extra[3], 'write', animate, 1.3);
       }
       if (st.bar === 1) renderBars(1, animate);
+      if (st.model && st.add) renderModel(st.model, animate);
     }
     var guide = document.getElementById('guide'), lessonEl = document.querySelector('.lesson');
     var frame = document.getElementById('frame'), boardEl = document.getElementById('board');
