@@ -280,6 +280,23 @@
   @keyframes starTwinkle { 0%,100% { transform: rotate(0) scale(1); } 50% { transform: rotate(18deg) scale(1.15); } }
   @keyframes ballBounce { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(180deg); } }
 
+
+  /* mystery layout */
+  .foot { display: flex; justify-content: center; margin-top: 22px; }
+  .mcards { display: grid; gap: 14px; width: 340px; max-width: 80vw; }
+  .mcard { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 110px 10px 18px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14); text-align: left; }
+  .mcard .sym { font-size: 46px; }
+  .mcard b { font-size: 26px; margin-right: 6px; } .mcard small { font-size: 22px; color: #cfe0ff; }
+  .mcard .role { position: absolute; right: 14px; top: 50%; transform: translateY(-50%) scale(0); font-style: normal; font-weight: 600; font-size: 16px; padding: 4px 12px; border-radius: 8px; transition: transform .5s cubic-bezier(.2,1.8,.4,1); }
+  .mcard.star-c .role { background: #1e8fe0; } .mcard.ball-c .role { background: #f0682e; transition-delay: .25s; }
+  .scene.roles .mcard .role { transform: translateY(-50%) scale(1); }
+  .scene.roles .mcard.star-c { border-color: #4fc3ff; box-shadow: 0 0 18px rgba(79,195,255,.35); }
+  .scene.roles .mcard.ball-c { border-color: #ff8a5c; box-shadow: 0 0 18px rgba(255,138,92,.3); }
+  .clue { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .clue .k { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #8fc4ff; }
+  .clue .big { font-size: clamp(30px, 3.6vw, 42px); }
+  .note2 { font-size: 20px; color: #cfe0ff; }
+
   /* bar model */
   .bars { position: relative; display: grid; gap: 14px; padding-right: 90px; width: min(560px, 100%); margin: 4px auto; }
   .brow { display: flex; align-items: center; gap: 12px; }
@@ -400,15 +417,15 @@
       { scene: 'sd', act: 'cheer', say: "2 left over! 5 − 3 = 2",
         add: ['R', '<div class="big">5 − 3 = <span class="ans gold">2</span></div>'], spark: true },
       { scene: 'mys', act: 'spin', say: "Now, a mystery! Two hidden numbers.",
-        add: ['C', '<div class="title">Mystery Numbers</div>'], extra: ['C', '<div class="big">' + B + '&nbsp;&nbsp;' + O + '</div>', 'fade'] },
-      { scene: 'mys', act: 'point', say: "Add them up: 12. That's the sum!",
-        add: ['C', '<div class="big">' + B + ' + ' + O + ' = <span class="ans gold">12</span><span class="tag">sum</span></div>'], spark: true },
-      { scene: 'mys', act: 'point', say: "Star minus ball: 2. That's the difference!",
-        add: ['C', '<div class="big">' + B + ' − ' + O + ' = <span class="ans gold">2</span><span class="tag">difference</span></div>'], spark: true },
-      { scene: 'mys', act: 'hop', say: "Big minus small gives 2. So the star is the BIGGER number!",
-        add: ['C', '<div class="big" style="font-size:clamp(26px,3.2vw,36px)">' + B + '<span class="lbl big">BIG</span>&nbsp;&nbsp;' + O + '<span class="lbl small">SMALL</span></div>', 'fade'] },
+        add: ['L', '<div class="title">Mystery Numbers</div>'], extra: ['L', '<div class="mcards"><div class="mcard star-c"><span class="sym star">⭐</span><div><b>Star</b><small>= ?</small></div><em class="role">BIG</em></div><div class="mcard ball-c"><span class="sym ball">⚽</span><div><b>Ball</b><small>= ?</small></div><em class="role">SMALL</em></div></div>', 'fade'] },
+      { scene: 'mys', act: 'point', say: "Clue 1: add them up, we get 12. That's the sum!",
+        add: ['R', '<div class="title">Clues</div>'], extra: ['R', '<div class="clue"><span class="k">Clue 1 · Sum</span><div class="big">' + B + ' + ' + O + ' = <span class="ans gold">12</span></div></div>'], spark: true },
+      { scene: 'mys', act: 'point', say: "Clue 2: star minus ball is 2. That's the difference!",
+        add: ['R', '<div class="clue"><span class="k">Clue 2 · Difference</span><div class="big">' + B + ' − ' + O + ' = <span class="ans gold">2</span></div></div>'], spark: true },
+      { scene: 'mys', act: 'hop', say: "Big minus small gives 2. So the star is BIGGER!",
+        add: ['L', '<div class="note2">Big − Small = 2</div>'], flag: 'roles' },
       { scene: 'mys', act: 'cheer', say: "This is a Sum and Difference Problem!",
-        add: ['C', '<div class="title gold" style="font-size:clamp(24px,3vw,34px)">Sum and Difference Problem</div>'] },
+        add: ['F', '<div class="title gold" style="font-size:clamp(26px,3.2vw,36px)">Sum and Difference Problem</div>'] },
       { scene: 'bar', act: 'waddle', say: "Let's find the smaller number. Draw two bars!",
         add: ['C', '<div class="title" style="font-size:clamp(24px,3vw,32px)">What is the smaller number?</div>'], bar: 1 },
       { scene: 'bar', act: 'point', say: "Big has an extra 2. Take it away!",
@@ -424,6 +441,7 @@
 
     function layout(name) {
       if (name === 'sd') return '<div class="cols"><div class="col" data-slot="L"></div><div class="divider"></div><div class="col" data-slot="R"></div></div>';
+      if (name === 'mys') return '<div class="cols"><div class="col" data-slot="L"></div><div class="divider"></div><div class="col" data-slot="R"></div></div><div class="foot" data-slot="F"></div>';
       return '<div class="center" data-slot="C"></div>';
     }
     function put(slot, html, mode, animate, delay) {
@@ -449,6 +467,7 @@
       el.querySelectorAll('.v').forEach(function (v) { v.textContent = stage >= 3 ? '5' : '?'; });
     }
     function addStep(st, animate) {
+      if (st.flag) setTimeout(function () { sceneEl.classList.add(st.flag); }, animate ? 400 : 0);
       if (st.bar && st.bar > 1) renderBars(st.bar, animate);
       put(st.add[0], st.add[1], st.add[2], animate, 0);
       if (st.extra) {
@@ -460,7 +479,7 @@
     var shown = -1, curScene = null, gen = 0;
     function buildScene(i, animateLast) {
       var name = steps[i].scene;
-      sceneEl.innerHTML = layout(name); curScene = name;
+      sceneEl.innerHTML = layout(name); curScene = name; sceneEl.className = 'scene';
       sceneEl.classList.toggle('instant', !animateLast);
       for (var k = 0; k <= i; k++) if (steps[k].scene === name) {
         var last = k === i;
