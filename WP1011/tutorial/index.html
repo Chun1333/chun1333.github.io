@@ -317,8 +317,8 @@
   .say { margin-bottom: 18px; }
   .say::before { display: none; }
   .talk { margin-top: 16px; }
-  .bigtot { flex: none; margin-left: 12px; font-size: 30px; font-weight: 700; color: var(--gold); visibility: hidden; }
-  .bars[data-stage="8"] .bigtot, .bars[data-stage="9"] .bigtot { visibility: visible; }
+  .bigtot { flex: none; margin-left: 12px; font-size: 30px; font-weight: 700; color: var(--gold); display: none; }
+  .bars[data-stage="8"] .bigtot, .bars[data-stage="9"] .bigtot { display: block; }
   .bars.anim-8 .bigtot { animation: ansPop .8s 1.4s cubic-bezier(.2,1.7,.4,1) both; }
   .bars.anim-8 .extra { animation: extraIn 1.4s .2s ease-out both; }
   @media (max-width: 760px) { .guide { width: 78px; } .bigtot { font-size: 22px; margin-left: 6px; } }
@@ -335,9 +335,9 @@
   .frame::after { right: -9px; bottom: -9px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
   .focus { box-shadow: none !important; animation: none !important; }
   .bob-mini { display: none; }
-  @media (max-width: 900px) {
+  @media (max-width: 1220px) {
     .guide { display: none; }
-    .bob-mini { display: block; width: 84px; flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); transform-origin: 50% 100%; animation: bob 3.2s ease-in-out infinite; }
+    .talk .bob-mini { display: block; width: 104px; flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); transform-origin: 50% 100%; animation: bob 3.2s ease-in-out infinite; }
     .bob-mini.act-hop { animation: hop .6s ease-out; } .bob-mini.act-cheer { animation: cheer .45s ease-in-out 3; }
     .bob-mini.act-spin { animation: spin .8s cubic-bezier(.4,1.4,.5,1); } .bob-mini.act-point, .bob-mini.act-waddle { animation: point .9s ease-in-out; }
   }
@@ -350,6 +350,7 @@
   @keyframes bannerIn { from { opacity: 0; transform: translateY(-20px) scale(.95); } to { opacity: 1; transform: none; } }
   .qbanner .qk { flex: none; background: var(--gold); color: #2a1a00; padding: 4px 12px; border-radius: 8px; font-size: .8em; letter-spacing: 1.5px; text-transform: uppercase; }
   .qbanner .sym { font-size: 1.1em; animation: none; }
+  .blbl .sym { animation: none !important; }
   .chip .sym, .qbanner .sym { animation: none !important; }
   @media (max-width: 760px) { .qbanner { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 16px; } }
   .chips { display: flex; gap: 18px; justify-content: center; font-size: clamp(26px, 3vw, 34px); font-weight: 600; }
@@ -360,13 +361,37 @@
   .step-k { font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
   .foot { flex-direction: column; align-items: center; }
 
+
+  .solve { grid-template-columns: 0.85fr 1px 1.15fr; min-height: 380px; }
+  .qcol { justify-content: center; }
+  .qpanel { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .qk2 { background: var(--gold); color: #2a1a00; padding: 4px 14px; border-radius: 8px; font-size: 16px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+  .qeq { font-size: clamp(34px, 4vw, 48px); font-weight: 600; display: flex; align-items: center; gap: .25em; }
+  .qeq b { color: var(--gold); }
+  .qfind { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: #cfe0ff; display: flex; align-items: center; gap: .3em; }
+  .qeq .sym, .qfind .sym { animation: none !important; }
+  .solve .bars { padding-right: 78px; width: max-content; max-width: 100%; margin: 6px auto; }
+  .solve .bar { width: 230px; height: 58px; font-size: 28px; } .solve .extra { width: 70px; height: 58px; } .solve .brow { gap: 14px; } .solve .bars { gap: 18px; }
+  .solve .brace { right: 22px; } .solve .brace .tot { left: 30px; }
+  .bars[data-stage="8"] .brace, .bars[data-stage="9"] .brace { visibility: hidden; }
+  .solve .bigtot { font-size: 30px; }
+  @media (max-width: 760px) { .solve { grid-template-columns: 1fr; min-height: 0; } .solve .bar { width: 150px; } .solve .extra { width: 56px; } .qeq { font-size: 30px; } }
+
+
+  .frame { display: none !important; }
+  .glowf { animation: glowPulse 1.4s ease-in-out infinite !important; }
+  @keyframes glowPulse {
+    0%,100% { filter: drop-shadow(0 0 6px rgba(255,216,77,.75)) brightness(1.05); }
+    50% { filter: drop-shadow(0 0 20px rgba(255,216,77,1)) drop-shadow(0 0 6px rgba(255,216,77,.9)) brightness(1.2); }
+  }
+
   /* bar model */
   .bars { position: relative; display: grid; gap: 14px; padding-right: 90px; width: min(560px, 100%); margin: 4px auto; }
   .brow { display: flex; align-items: center; gap: 12px; }
-  .blbl { flex: none; width: 118px; white-space: nowrap; text-align: right; font-size: 20px; font-weight: 600; }
+  .blbl { flex: none; width: 64px; font-size: 44px !important; line-height: 1; white-space: nowrap; text-align: right; font-size: 20px; font-weight: 600; }
   .blbl.s { color: #ffb08a; } .blbl.b { color: #7fd4ff; }
   .bar { position: relative; flex: none; height: 50px; width: 300px; border-radius: 8px; display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #0b2a66; transform-origin: left; }
-  .bar.s { background: linear-gradient(180deg, #ffc3a3, #ff9a6b); } .bar.b { background: linear-gradient(180deg, #a8e3ff, #5cc4ff); }
+  .bar.s, .bar.b { background: linear-gradient(180deg, #ffc3a3, #ff9a6b); }
   .extra { flex: none; height: 50px; width: 96px; margin-left: -12px; border: 3px dashed var(--gold); border-left: 0; border-radius: 0 8px 8px 0; display: grid; place-items: center; font-size: 24px; font-weight: 700; color: var(--gold); transition: opacity .7s, transform .9s cubic-bezier(.5,-0.4,.6,1); }
   .brace { position: absolute; right: 30px; top: 6px; bottom: 6px; width: 22px; border: 3px solid #fff; border-left: 0; border-radius: 0 16px 16px 0; }
   .brace .tot { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); font-size: 32px; font-weight: 700; color: var(--gold); }
@@ -396,9 +421,10 @@
   @keyframes shine { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
   .lbl { display: inline-block; font-size: .45em; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-left: .25em; vertical-align: middle; }
   .lbl.big { background: #1e8fe0; } .lbl.small { background: #f0682e; }
-  @media (max-width: 760px) { .bars { padding-right: 84px; } .bars .brace { right: 52px !important; } .blbl { width: 86px; font-size: 16px; } .bar, .extra { height: 40px; } .bar { width: 150px; } .extra { width: 56px; } .brace { right: 22px; } .brace .tot { font-size: 26px; left: 28px; } }
+  @media (max-width: 760px) { .bars { padding-right: 84px; } .bars .brace { right: 52px !important; } .blbl { width: 46px; font-size: 32px !important; font-size: 16px; } .bar, .extra { height: 40px; } .bar { width: 150px; } .extra { width: 56px; } .brace { right: 22px; } .brace .tot { font-size: 26px; left: 28px; } }
 
   @media (max-width: 760px) {
+    .talk .bob-mini { width: 84px; }
     .cols { grid-template-columns: 1fr; gap: 18px; }
     .divider { height: 1px; animation: none; }
     .board { padding: 20px 14px; min-height: 360px; }
@@ -500,31 +526,30 @@
         add: ['R', '<div class="clue"><div class="big">' + B + ' − ' + O + ' = <span class="ans gold">2</span></div></div>'], spark: true },
       { scene: 'mys', act: 'cheer', say: "This is what we call a Sum and Difference Problem!",
         add: ['F', '<div class="title gold" style="font-size:clamp(26px,3.2vw,36px)">Sum and Difference Problem</div>'] },
-      { scene: 'mys', act: 'point', say: "Now, I want you to find the numbers for the star and the ball!", q: true, focus: '#qbanner' },
+      { scene: 'sol', act: 'point', say: "Now, I want you to find the numbers for the star and the ball!",
+        add: ['Q', '<div class="qpanel"><span class="qk2">Question</span><div class="qeq">' + B + ' + ' + O + ' = <b>12</b></div><div class="qeq">' + B + ' − ' + O + ' = <b>2</b></div><div class="qfind">Find ' + B + ' and ' + O + '</div></div>', 'fade'], focus: '.qpanel' },
       { scene: 'sol', act: 'spin', say: "Let's solve it together, step by step, with pictures!",
         add: ['C', '<div class="title gold">Solution</div>'] },
       { scene: 'sol', act: 'point', say: "Firstly, let's find out which number is bigger.",
         add: ['C', '<div class="step-k">Step 1 · Which is bigger?</div>'], extra: ['C', '<div class="big">' + B + ' − ' + O + ' = <span class="ans gold">2</span></div>', 'write'], focus: '.big' },
       { scene: 'sol', act: 'hop', say: "Star minus ball is 2, so the star must be the bigger number!",
         add: ['C', '<div class="chips"><span class="chip bigc">' + B + '<em>BIGGER</em></span><span class="chip smallc">' + O + '<em>SMALLER</em></span></div>', 'fade'] },
-      { scene: 'bar', act: 'spin', say: "Next, let's draw bars. This is the ball, the smaller number.",
+      { scene: 'sol', clear: true, act: 'spin', say: "Next, let's draw bars. Let's say the ball is this much.",
         add: ['C', '<div class="step-k">Step 2 · Draw bars</div>'], bar: 1, focus: '.smallrow .bar' },
-      { scene: 'bar', act: 'point', say: "This is the star, the bigger number.", bar: 2, focus: '.bigrow .bar' },
-      { scene: 'bar', act: 'point', say: "The star is 2 more, so its bar has an extra 2.", bar: 3, focus: '.extra' },
-      { scene: 'bar', act: 'hop', say: "Together, they make 12.", bar: 4, focus: '.brace' },
-      { scene: 'bar', act: 'point', say: "Take the extra 2 away. 12 − 2 = 10 left.", bar: 5, focus: '.brace' },
-      { scene: 'bar', act: 'spin', say: "Now the two bars are equal. 10 ÷ 2 = 5, so each bar is 5!", bar: 6, focus: '.bigrow .bar' },
-      { scene: 'bar', act: 'cheer', say: "The ball is the small number. Ball = 5!", bar: 7, focus: '.smallrow .bar' },
-      { scene: 'bar', act: 'point', say: "Give the star its extra 2 back. 5 + 2 = 7. Star = 7!", bar: 8, focus: '.bigrow' },
-      { scene: 'bar', act: 'cheer', say: "So, ball = 5 and star = 7!", bar: 9,
+      { scene: 'sol', act: 'point', say: "We know the star is 2 more than the ball. So the star is the same as the ball…", bar: 2, focus: '.bigrow .bar' },
+      { scene: 'sol', act: 'point', say: "…plus 2 more!", bar: 3, focus: '.extra' },
+      { scene: 'sol', act: 'hop', say: "Together, they make 12.", bar: 4, focus: '.brace' },
+      { scene: 'sol', act: 'point', say: "Take the extra 2 away. 12 − 2 = 10 left.", bar: 5, focus: '.brace' },
+      { scene: 'sol', act: 'spin', say: "Now the two bars are equal. 10 ÷ 2 = 5, so each bar is 5!", bar: 6, focus: '.bigrow .bar' },
+      { scene: 'sol', act: 'cheer', say: "So the ball is 5!", bar: 7, focus: '.smallrow .bar' },
+      { scene: 'sol', act: 'point', say: "Give the star its extra 2 back. 5 + 2 = 7. Star = 7!", bar: 8, focus: '.bigrow' },
+      { scene: 'sol', act: 'cheer', say: "So, ball = 5 and star = 7. Great job! 🎉", bar: 9,
         add: ['C', '<div class="answer gold"><span class="sym ball">⚽</span> = 5&nbsp;&nbsp;&nbsp;<span class="sym star">⭐</span> = 7</div>'] },
-      { scene: 'end', act: 'cheer', say: "Great job! 🎉",
-        add: ['C', '<div class="title gold">Remember</div>'],
-        extra: ['C', '<div class="big" style="font-size:clamp(26px,3.4vw,38px)">Sum → <span class="gold">total</span></div>', 'write', '<div class="big" style="font-size:clamp(26px,3.4vw,38px)">Difference → <span class="gold">big − small</span></div>'] }
     ];
 
     function layout(name) {
       if (name === 'sd') return '<div class="cols"><div class="col" data-slot="L"></div><div class="divider"></div><div class="col" data-slot="R"></div></div>';
+      if (name === 'sol') return '<div class="cols solve"><div class="col qcol" data-slot="Q"></div><div class="divider"></div><div class="col" data-slot="C"></div></div>';
       if (name === 'mys') return '<div class="cols"><div class="col" data-slot="L"></div><div class="divider"></div><div class="col" data-slot="R"></div></div><div class="foot" data-slot="F"></div>';
       return '<div class="center" data-slot="C"></div>';
     }
@@ -540,8 +565,8 @@
       var el = slot.querySelector('.bars');
       if (!el) {
         el = document.createElement('div'); el.className = 'bars';
-        el.innerHTML = '<div class="brow smallrow"><span class="blbl s">⚽ smaller</span><div class="bar s"><span class="v">?</span></div></div>' +
-          '<div class="brow bigrow"><span class="blbl b">⭐ bigger</span><div class="bar b"><span class="v">?</span></div><div class="extra">2</div><span class="bigtot">= 7</span></div>' +
+        el.innerHTML = '<div class="brow smallrow"><span class="blbl s"><i class="sym ball">⚽</i></span><div class="bar s"><span class="v">?</span></div></div>' +
+          '<div class="brow bigrow"><span class="blbl b"><i class="sym star">⭐</i></span><div class="bar b"><span class="v">?</span></div><div class="extra">2</div><span class="bigtot">= 7</span></div>' +
           '<div class="brace"><span class="tot">12</span></div>';
         slot.appendChild(el);
       }
@@ -551,6 +576,7 @@
       el.querySelectorAll('.v').forEach(function (v) { v.textContent = stage >= 6 ? '5' : '?'; });
     }
     function addStep(st, animate) {
+      if (st.clear) { var cs = sceneEl.querySelector('[data-slot="C"]'); if (cs) cs.innerHTML = ''; }
       if (st.flag) setTimeout(function () { sceneEl.classList.add(st.flag); }, animate ? 400 : 0);
       if (st.bar && st.bar > 1) renderBars(st.bar, animate);
       if (!st.add) return;
@@ -573,11 +599,12 @@
       var pad = 10;
       frame.style.left = (r.left - lr.left - pad) + 'px'; frame.style.top = (r.top - lr.top - pad) + 'px';
       frame.style.width = (r.width + pad * 2) + 'px'; frame.style.height = (r.height + pad * 2) + 'px';
-      frame.classList.add('on');
+      document.querySelectorAll('.glowf').forEach(function (n) { n.classList.remove('glowf'); });
+      t.classList.add('glowf');
       // Bob walks to the board edge nearest the focused part, at the same height
       var gw = guide.offsetWidth || 130, gh = gw * 1.08;
       var onLeft = (r.left + r.width / 2) < (br.left + br.width / 2);
-      var x = onLeft ? (br.left - lr.left - gw * 0.72) : (br.right - lr.left - gw * 0.28);
+      var x = onLeft ? Math.max(0, br.left - lr.left - gw - 4) : Math.min(lr.width - gw, br.right - lr.left + 4);
       var y = r.top - lr.top + r.height / 2 - gh * 0.6;
       y = Math.min(Math.max(br.top - lr.top - gh * 0.2, y), br.bottom - lr.top - gh * 0.8);
       var moved = Math.abs(parseFloat(guide.style.left || 0) - x) + Math.abs(parseFloat(guide.style.top || 0) - y) > 8;
@@ -605,7 +632,7 @@
       var st = steps[i];
       bar.style.width = ((i + 1) / steps.length * 100) + '%';
       var qb = document.getElementById('qbanner'), qStart = steps.findIndex(function (x) { return x.q; });
-      var wantQ = i >= qStart && st.scene !== 'end';
+      var wantQ = false;
       if (wantQ && !qb.classList.contains('show')) { qb.className = 'qbanner show'; } else if (wantQ) { qb.classList.add('still'); } else qb.className = 'qbanner';
       back.disabled = i === 0;
       next.textContent = i === steps.length - 1 ? 'Finish' : 'Continue';
@@ -618,7 +645,7 @@
       var mini = document.getElementById('bobMini'); mini.className = 'bob-mini'; void mini.offsetWidth; mini.classList.add('act-' + st.act);
       img.className = ''; void img.offsetWidth; img.classList.add(i === 0 && forward ? 'enter' : 'act-' + st.act);
       say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop');
-      setTimeout(function () { if (g === gen) focusOn(st); }, (curScene && steps[i].scene !== (i > 0 ? steps[i - 1].scene : null)) ? 450 : 120);
+      setTimeout(function () { if (g === gen) focusOn(st); }, st.bar ? 1500 : ((curScene && steps[i].scene !== (i > 0 ? steps[i - 1].scene : null)) ? 450 : 120));
       if (st.spark) setTimeout(function () { if (g !== gen) return; var t = sceneEl.querySelectorAll('.ans'); if (t.length) sparkle(t[t.length - 1]); }, 1300);
       if (i === steps.length - 1) confetti();
       type(st.say, g);
