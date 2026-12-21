@@ -417,8 +417,6 @@
 
   .introc { min-height: 340px; justify-content: center; }
   .controls { align-items: center; }
-  .btn.restart { font-size: 20px; padding: 10px 20px; margin-right: auto; margin-left: 12px; }
-  @media (max-width: 760px) { .btn.restart { font-size: 16px; padding: 10px 12px; margin-left: 8px; } }
   /* bar model */
   .bars { position: relative; display: grid; gap: 14px; padding-right: 90px; width: min(560px, 100%); margin: 4px auto; }
   .brow { display: flex; align-items: center; gap: 12px; }
@@ -515,7 +513,6 @@
     </div>
     <div class="controls">
       <button class="btn back" id="back" type="button">Back</button>
-      <button class="btn back restart" id="restart" type="button" title="Back to the first page">↺ Restart</button>
       <button class="btn go" id="next" type="button">Continue</button>
     </div>
   </section>
@@ -797,11 +794,6 @@
       else { document.body.classList.remove('in-lesson'); window.scrollTo(0, 0); }
     });
     back.addEventListener('click', function () { sfx('back'); if (shown > 0) goTo(shown - 1, false); });
-    document.getElementById('restart').addEventListener('click', function () {
-      sfx('back'); gen++; clearInterval(typing); typing = null;
-      document.querySelectorAll('.glowf').forEach(function (n) { n.classList.remove('glowf'); });
-      document.body.classList.remove('in-lesson'); window.scrollTo(0, 0);
-    });
     document.getElementById('learn').addEventListener('click', function () {
       sfx('start');
       document.body.classList.add('in-lesson'); window.scrollTo(0, 0);
