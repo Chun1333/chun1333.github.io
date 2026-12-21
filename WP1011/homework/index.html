@@ -115,6 +115,18 @@ body:before{content:'';position:fixed;inset:0;border:14px solid #c9ced8;border-r
 .ring div{background:#fff;color:#1f2340}
 .opt,.go,.next,.fbhead,.sg{color:#fff}
 .mast{background:#fff;border:2px solid #e3e6ee;border-radius:8px;padding:5px 8px}.mast i{background:#e3e6ee}
+
+.teachbtn{display:inline-flex;align-items:center;gap:6px;background:#2c70ae;color:#fff;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);margin-bottom:10px}
+.teach{display:none;align-items:flex-end;gap:10px;margin-bottom:12px}
+.teach.on{display:flex}
+.teach img{width:96px;flex:none;transform-origin:50% 100%;animation:pbob 3s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.teach img.hop{animation:phop .6s ease-out}
+@keyframes pbob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes phop{35%{transform:translateY(-22px) rotate(-4deg)}}
+.bub{position:relative;background:#fff;border:3px solid #2c70ae;border-radius:16px;padding:12px 14px;font-weight:700;font-size:18px;flex:1;margin-bottom:30px}
+.bub:before{content:'';position:absolute;left:-14px;bottom:14px;border:10px solid transparent;border-right:14px solid #2c70ae;border-left:0}
+.bub .nx{display:block;margin-top:8px;background:#9a4292;color:#fff;border-radius:8px;padding:5px 12px;font-size:14px}
+.step.hidden{display:none}.step.focus{border-color:#2c70ae;border-style:solid;box-shadow:0 0 0 3px rgba(44,112,174,.15)}
 </style>
 </head>
 <body>
@@ -161,7 +173,7 @@ body:before{content:'';position:fixed;inset:0;border:14px solid #c9ced8;border-r
 <div class="fb" id="fb"><div class="fbcard">
   <div class="fbhead" id="fbhead"></div>
   <div class="fbbody"><div class="again" id="again" style="display:none">📖 Read the solution carefully!</div>
-    <div class="lab">Answer explanation</div><div id="sol"></div>
+    <div class="lab">Answer explanation</div><button class="teachbtn" id="teachBtn" onclick="teach()">🐧 Teach me</button><div class="teach" id="teach"><img id="bob" src="/assets/penguin.webp" alt="Bob"><div class="bub"><span id="bubtxt"></span><button class="nx" id="bubnx" onclick="teachNext()">Next ▶</button></div></div><div id="sol"></div>
     <button class="next" onclick="next()">Next ➜</button></div>
 </div></div>
 <div class="zoom" id="zoom" onclick="this.style.display='none'"><img id="zimg"></div>
@@ -204,10 +216,10 @@ function pick(btn,oi){
   setTimeout(()=>{
     const h=$('fbhead');h.className='fbhead '+(ok?'ok':'no');
     h.innerHTML=ok?`<span>${['Correct! 🎉','Awesome! ⭐','You got it! 💪'][Math.random()*3|0]}</span><span>+${tries[cur]===1?1000:400}</span>`:`<span>Not quite — answer: ${q.opts[q.ans]}</span>`;
-    $('again').style.display=ok?'none':'';$('sol').innerHTML=solHTML(q.sol);$('fb').classList.add('on');$('fb').scrollTop=0;
+    $('again').style.display=ok?'none':'';$('sol').innerHTML=solHTML(q.sol);stopTeach();$('teach').classList.remove('on');$('teachBtn').style.display='';$('fb').classList.add('on');$('fb').scrollTop=0;
   },600);
 }
-function next(){$('fb').classList.remove('on');locked=false;if(!queue.length)return finish();render()}
+function next(){stopTeach();$('fb').classList.remove('on');locked=false;if(!queue.length)return finish();render()}
 function finish(){
   const acc=Math.round(firstRight/DATA.length*100),mins=Math.round((Date.now()-startTime)/60000);
   $('ring').style.background=`conic-gradient(#00c985 ${acc}%,rgba(255,255,255,.15) 0)`;$('acc').textContent=acc+'%';
@@ -224,6 +236,17 @@ function solHTML(st){const U=window.innerWidth<760?26:42;return st.map((x,i)=>{
  const br=x.br,parts=[];
  if(br){parts.push('<div class="bars"><div class="rows">'+rows.join('')+'</div><div class="brace"></div><div class="bt">'+br[2]+'</div></div>')}else parts.push('<div class="rows">'+rows.join('')+'</div>');
  return '<div class="step" style="animation-delay:'+(i*.2)+'s"><h4><b>Step '+(i+1)+'</b>'+x.t+'</h4><div class="m">'+x.m+'</div>'+parts.join('')+'</div>'}).join('')}
+
+let tk=-1,tl=[],aud=new Audio();
+function speakNum(t){return t.replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/÷/g,' divided by ').replace(/=/g,' equals ')}
+function teach(){const q=DATA[cur];tl=[{s:-1,t:"Hi, I'm Bob! Let me show you how to solve this."}].concat(q.sol.map((x,i)=>({s:i,t:x.t+'. '+x.m+'.'}))).concat([{s:q.sol.length-1,t:'So the answer is '+q.opts[q.ans]+'! Great job learning!'}]);
+ tk=-1;$('teachBtn').style.display='none';$('teach').classList.add('on');document.querySelectorAll('#sol .step').forEach(e=>e.classList.add('hidden'));teachNext()}
+function teachNext(){tk++;if(tk>=tl.length){stopTeach();$('teach').classList.remove('on');$('teachBtn').style.display='';document.querySelectorAll('#sol .step').forEach(e=>e.classList.remove('hidden','focus'));return}
+ const L=tl[tk],st=[...document.querySelectorAll('#sol .step')];st.forEach((e,i)=>{e.classList.toggle('hidden',i>L.s);e.classList.toggle('focus',i===L.s)});
+ if(st[L.s]){st[L.s].style.animation='none';st[L.s].offsetWidth;st[L.s].style.animation='';st[L.s].scrollIntoView({behavior:'smooth',block:'nearest'})}
+ $('bubtxt').textContent=L.t;$('bubnx').textContent=tk===tl.length-1?'Done ✓':'Next ▶';const b=$('bob');b.classList.remove('hop');b.offsetWidth;b.classList.add('hop');say(DATA[cur].id,tk,L.t)}
+function say(id,k,t){stopTeach();aud=new Audio('voice/'+id+'-'+(k+1)+'.mp3');aud.onerror=()=>{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(speakNum(t));u.rate=1;u.pitch=1.2;speechSynthesis.speak(u)}};aud.play().catch(()=>{})}
+function stopTeach(){try{aud.pause()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
 function zoom(src){$('zimg').src=src;$('zoom').style.display='flex'}
 </script>
 </body>
