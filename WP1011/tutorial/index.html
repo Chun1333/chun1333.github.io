@@ -166,7 +166,83 @@
     .card .crest { width: 120px; }
     .learn { font-size: 26px; }
   }
-  @media (prefers-reduced-motion: reduce) { .tutor img, .bubble { animation: none; } }
+
+  /* ===== Lesson ===== */
+  .lesson { display: none; }
+  body.in-lesson .intro { display: none; }
+  body.in-lesson .lesson { display: flex; }
+  .lesson {
+    position: relative; z-index: 2;
+    flex-direction: column; align-items: center;
+    padding: 28px 20px 40px; min-height: calc(100vh - 86px);
+  }
+  .progress { width: min(820px, 92vw); height: 10px; border-radius: 6px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 6px; transition: width .4s; }
+  .board {
+    width: min(820px, 92vw); min-height: 240px; margin-top: 18px;
+    padding: 26px; border-radius: 24px;
+    background: linear-gradient(180deg, #0f3478, #0b2a66);
+    box-shadow: 0 18px 40px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  }
+  .board .heading { font-size: 18px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .eq { font-size: clamp(40px, 7vw, 72px); font-weight: 600; display: flex; align-items: center; gap: .35em; flex-wrap: wrap; justify-content: center; }
+  .eq span { opacity: 0; transform: translateY(14px) scale(.8); transition: opacity .4s, transform .4s; }
+  .eq span.on { opacity: 1; transform: none; }
+  .eq .ans { color: var(--gold); }
+  .dots { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; min-height: 54px; }
+  .grp { display: flex; gap: 8px; padding: 8px 10px; border-radius: 14px; background: rgba(255,255,255,.07); transition: gap .5s, background .5s; }
+  .dot { width: 34px; height: 34px; border-radius: 50%; opacity: 0; transform: scale(.3); transition: opacity .3s, transform .3s, background .3s; }
+  .dot.on { opacity: 1; transform: none; }
+  .dot.a { background: #4fc3ff; } .dot.b { background: #ff8a5c; }
+  .dot.gold { background: var(--gold); box-shadow: 0 0 0 4px rgba(255,216,77,.3); }
+  .dot.fade { opacity: .28; }
+  .merged .grp { background: rgba(255,216,77,.12); }
+  .rows { display: grid; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .row b { width: 34px; text-align: right; font-size: 26px; }
+  .row .grp { gap: 6px; }
+  .op { font-size: 40px; font-weight: 600; opacity: 0; transition: opacity .4s; }
+  .op.on { opacity: 1; }
+  .note { font-size: 20px; color: #cfe0ff; min-height: 1.3em; opacity: 0; transition: opacity .4s; text-align: center; }
+  .note.on { opacity: 1; }
+
+  .talk { width: min(820px, 92vw); display: flex; align-items: flex-end; gap: 10px; margin-top: 14px; }
+  .talk img { width: 190px; flex: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,.4)); animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  .talk img.speaking { animation: talkbob .35s ease-in-out infinite; }
+  @keyframes talkbob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+  .say {
+    position: relative; flex: 1; margin-bottom: 50px;
+    padding: 20px 24px; border-radius: 22px;
+    background: #fff; color: var(--navy);
+    font-size: clamp(19px, 2.4vw, 24px); font-weight: 500; line-height: 1.4; min-height: 96px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.25);
+  }
+  .say::before { content: ""; position: absolute; left: -16px; bottom: 26px; border: 12px solid transparent; border-left: 0; border-right: 18px solid #fff; }
+  .say .who { display: block; font-size: 14px; font-weight: 600; letter-spacing: 1px; color: var(--blue); text-transform: uppercase; margin-bottom: 4px; }
+  .controls { width: min(820px, 92vw); display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; }
+  .btn {
+    border: 0; border-radius: 14px; padding: 14px 30px;
+    font: inherit; font-weight: 600; font-size: 24px; color: #fff; cursor: pointer;
+    transition: transform .08s, box-shadow .08s, opacity .3s;
+  }
+  .btn.go { background: var(--green); box-shadow: 0 6px 0 var(--green-dark); min-width: 220px; }
+  .btn.back { background: rgba(255,255,255,.14); box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+  .btn[disabled] { opacity: .35; cursor: default; }
+  .btn.go.ready { animation: nudge 1.4s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform: none; } 50% { transform: translateY(-3px); } }
+
+  @media (max-width: 640px) {
+    .talk img { width: 110px; }
+    .say { margin-bottom: 30px; padding: 14px 16px; min-height: 80px; }
+    .board { padding: 18px 12px; min-height: 200px; }
+    .dot { width: 24px; height: 24px; }
+    .btn { font-size: 20px; padding: 12px 18px; }
+    .btn.go { min-width: 150px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .tutor img, .bubble, .talk img, .btn.go.ready { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -178,7 +254,7 @@
     <a class="phone" href="tel:47007899">4700 7899</a>
   </header>
 
-  <main>
+  <main class="intro">
     <div class="stage">
       <div class="tutor">
         <div class="bubble">Hi! I'm your tutor.<small>Let's learn this together!</small></div>
@@ -195,15 +271,141 @@
     </div>
   </main>
 
-  <div class="toast" id="toast" role="status">The lesson is coming soon!</div>
+
+  <section class="lesson" aria-live="polite">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="board" id="board"></div>
+    <div class="talk">
+      <img id="tutorImg" src="/assets/penguin.webp" alt="Penguin tutor">
+      <div class="say"><span class="who">Tutor Penguin</span><span id="line"></span></div>
+    </div>
+    <div class="controls">
+      <button class="btn back" id="back" type="button">Back</button>
+      <button class="btn go" id="next" type="button">Continue</button>
+    </div>
+  </section>
+
 
   <script>
-    document.getElementById('learn').addEventListener('click', function () {
-      var t = document.getElementById('toast');
-      t.classList.add('show');
-      clearTimeout(t._h);
-      t._h = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  (function () {
+    var board = document.getElementById('board');
+    var line = document.getElementById('line');
+    var next = document.getElementById('next');
+    var back = document.getElementById('back');
+    var bar = document.getElementById('bar');
+    var img = document.getElementById('tutorImg');
+
+    function dots(n, cls) { var h = ''; for (var i = 0; i < n; i++) h += '<i class="dot ' + cls + '"></i>'; return '<div class="grp">' + h + '</div>'; }
+    function eq(parts) { return '<div class="eq">' + parts.map(function (p) { return '<span' + (p.c ? ' class="' + p.c + '"' : '') + '>' + p.t + '</span>'; }).join('') + '</div>'; }
+    // reveal children one by one
+    function reveal(sel, gap, start) {
+      var els = board.querySelectorAll(sel);
+      els.forEach(function (el, i) { setTimeout(function () { el.classList.add('on'); }, (start || 0) + i * gap); });
+      return (start || 0) + els.length * gap;
+    }
+
+    var sumBoard = function (stage) {
+      var h = '<div class="heading">Sum</div><div class="dots" id="d">' + dots(3, 'a') + '<span class="op">+</span>' + dots(4, 'b') + '</div>';
+      h += eq([{ t: '3' }, { t: '+' }, { t: '4' }, { t: '=' }, { t: '7', c: 'ans' }]);
+      h += '<div class="note"></div>';
+      board.innerHTML = h;
+      var spans = board.querySelectorAll('.eq span');
+      var t = reveal('.dot.a', 180, 100);
+      setTimeout(function () { board.querySelector('.op').classList.add('on'); }, t);
+      t = reveal('.dot.b', 180, t + 250);
+      spans[0].classList.add('on'); spans[1].classList.add('on'); spans[2].classList.add('on');
+      if (stage >= 2) {
+        setTimeout(function () {
+          var d = board.querySelector('#d'); d.classList.add('merged');
+          board.querySelector('.op').classList.remove('on');
+          d.querySelectorAll('.dot').forEach(function (x, i) { setTimeout(function () { x.classList.add('gold'); }, i * 160); });
+          setTimeout(function () { spans[3].classList.add('on'); spans[4].classList.add('on'); }, 1300);
+          var n = board.querySelector('.note'); n.textContent = '1, 2, 3, 4, 5, 6, 7 — seven altogether!';
+          setTimeout(function () { n.classList.add('on'); }, 1500);
+        }, t + 300);
+      }
+    };
+
+    var diffBoard = function (stage) {
+      var h = '<div class="heading">Difference</div><div class="rows">' +
+        '<div class="row"><b>5</b>' + dots(5, 'a') + '</div>' +
+        '<div class="row"><b>3</b>' + dots(3, 'b') + '</div></div>';
+      h += eq([{ t: '5' }, { t: '−' }, { t: '3' }, { t: '=' }, { t: '2', c: 'ans' }]);
+      h += '<div class="note"></div>';
+      board.innerHTML = h;
+      var spans = board.querySelectorAll('.eq span');
+      var t = reveal('.row:first-child .dot', 160, 100);
+      t = reveal('.row:last-child .dot', 160, t + 200);
+      if (stage >= 2) {
+        var top = board.querySelectorAll('.row:first-child .dot');
+        setTimeout(function () {
+          for (var i = 0; i < 3; i++) top[i].classList.add('fade');
+          board.querySelectorAll('.row:last-child .dot').forEach(function (x) { x.classList.add('fade'); });
+          top[3].classList.add('gold'); top[4].classList.add('gold');
+          var n = board.querySelector('.note'); n.textContent = 'Match them up — 2 are left over!';
+          n.classList.add('on');
+        }, t + 300);
+        t += 300;
+      }
+      if (stage >= 3) {
+        setTimeout(function () { spans.forEach(function (x) { x.classList.add('on'); }); }, t + 900);
+      }
+    };
+
+    var steps = [
+      { say: "Hi there! I'm your tutor today. Ready to learn about Sum and Difference Problems?",
+        draw: function () { board.innerHTML = '<div class="heading">WP1011</div><div class="eq"><span class="on">Sum</span><span class="on" style="color:var(--gold)">&amp;</span><span class="on">Difference</span></div>'; } },
+      { say: "To understand how it works, first you have to understand what is the sum of two numbers.",
+        draw: function () { board.innerHTML = '<div class="heading">Step 1</div><div class="eq"><span class="on">What is a</span><span class="on ans">sum</span><span class="on">?</span></div>'; } },
+      { say: "Sum is simply adding two numbers up.",
+        draw: function () { board.innerHTML = '<div class="heading">Sum</div><div class="eq"><span class="on">sum</span><span class="on">=</span><span class="on ans">add them up</span></div>'; } },
+      { say: "For example, let's take 3 and 4. Here are 3 blue dots and 4 orange dots.",
+        draw: function () { sumBoard(1); } },
+      { say: "When we add them up, we put them all together and count: 3 + 4 = 7. So the sum of 3 and 4 is 7!",
+        draw: function () { sumBoard(2); } },
+      { say: "Now let's learn about difference. Difference of two numbers means how much one number is more than, or less than, another number.",
+        draw: function () { board.innerHTML = '<div class="heading">Step 2</div><div class="eq"><span class="on">How much</span><span class="on ans">more</span><span class="on">or</span><span class="on ans">less</span><span class="on">?</span></div>'; } },
+      { say: "For example, the difference of 5 and 3. Here are 5 dots on top and 3 dots below.",
+        draw: function () { diffBoard(1); } },
+      { say: "Let's match them up, one to one. See the 2 gold dots with no partner? 5 is 2 more than 3.",
+        draw: function () { diffBoard(2); } },
+      { say: "So we write it as 5 − 3 = 2. The difference of 5 and 3 is 2!",
+        draw: function () { diffBoard(3); } },
+      { say: "Great job! Now you know: sum means add, and difference means how much more or less. 🎉",
+        draw: function () { board.innerHTML = '<div class="heading">Remember</div><div class="eq" style="font-size:clamp(28px,5vw,46px)"><span class="on">Sum</span><span class="on">→</span><span class="on ans">add</span></div><div class="eq" style="font-size:clamp(28px,5vw,46px)"><span class="on">Difference</span><span class="on">→</span><span class="on ans">how much more / less</span></div>'; } }
+    ];
+
+    var i = 0, typing = null;
+    function type(text) {
+      clearInterval(typing); line.textContent = ''; next.disabled = true; next.classList.remove('ready'); img.classList.add('speaking');
+      var k = 0;
+      typing = setInterval(function () {
+        k++; line.textContent = text.slice(0, k);
+        if (k >= text.length) { clearInterval(typing); typing = null; done(); }
+      }, 38);
+    }
+    function done() { img.classList.remove('speaking'); next.disabled = false; next.classList.add('ready'); }
+    function show() {
+      var st = steps[i];
+      bar.style.width = ((i + 1) / steps.length * 100) + '%';
+      back.disabled = i === 0;
+      next.textContent = i === steps.length - 1 ? 'Finish' : 'Continue';
+      st.draw(); type(st.say);
+    }
+    next.addEventListener('click', function () {
+      if (i < steps.length - 1) { i++; show(); }
+      else { document.body.classList.remove('in-lesson'); window.scrollTo(0, 0); }
     });
+    back.addEventListener('click', function () { if (i > 0) { i--; show(); } });
+    // tap the speech bubble to finish typing straight away
+    document.querySelector('.say').addEventListener('click', function () {
+      if (typing) { clearInterval(typing); typing = null; line.textContent = steps[i].say; done(); }
+    });
+
+    document.getElementById('learn').addEventListener('click', function () {
+      document.body.classList.add('in-lesson'); window.scrollTo(0, 0); i = 0; show();
+    });
+  })();
   </script>
 </body>
 </html>
