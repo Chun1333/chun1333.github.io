@@ -416,6 +416,9 @@
   @media (max-width: 760px) { .bm { zoom: .72; } .qtext { font-size: 20px; } }
 
   .introc { min-height: 340px; justify-content: center; }
+  .controls { align-items: center; }
+  .btn.restart { font-size: 20px; padding: 10px 20px; margin-right: auto; margin-left: 12px; }
+  @media (max-width: 760px) { .btn.restart { font-size: 16px; padding: 10px 12px; margin-left: 8px; } }
   /* bar model */
   .bars { position: relative; display: grid; gap: 14px; padding-right: 90px; width: min(560px, 100%); margin: 4px auto; }
   .brow { display: flex; align-items: center; gap: 12px; }
@@ -512,6 +515,7 @@
     </div>
     <div class="controls">
       <button class="btn back" id="back" type="button">Back</button>
+      <button class="btn back restart" id="restart" type="button" title="Back to the first page">↺ Restart</button>
       <button class="btn go" id="next" type="button">Continue</button>
     </div>
   </section>
@@ -564,6 +568,8 @@
         add: ['C', '<div class="step-k">Step 1 · Which is bigger?</div>'], extra: ['C', '<div class="big">' + B + ' − ' + O + ' = <span class="ans gold">2</span></div>', 'write'], focus: '.big' },
       { scene: 'sol', act: 'hop', say: "Star minus ball is 2, so the star must be the bigger number!",
         add: ['C', '<div class="chips"><span class="chip bigc">' + B + '<em>BIGGER</em></span><span class="chip smallc">' + O + '<em>SMALLER</em></span></div>', 'fade'] },
+      { scene: 'sol', act: 'point', say: "How much bigger? The star is 2 more than the ball!",
+        add: ['C', '<div class="big" style="font-size:clamp(28px,3.4vw,40px)">' + B + ' is <span class="ans gold">2 more</span> than ' + O + '</div>'], spark: true },
       { scene: 'sol', clear: true, act: 'spin', say: "Next, let's draw bars. Let's say the ball is this much.",
         add: ['C', '<div class="step-k">Step 2 · Draw bars</div>'], bar: 1, focus: '.smallrow .bar' },
       { scene: 'sol', act: 'point', say: "We know the star is 2 more than the ball, so the star is the same as the ball, plus 2 more.", bar: 3, barAnim: '23', focus: '.bigrow', focusDelay: 3800 },
@@ -791,6 +797,11 @@
       else { document.body.classList.remove('in-lesson'); window.scrollTo(0, 0); }
     });
     back.addEventListener('click', function () { sfx('back'); if (shown > 0) goTo(shown - 1, false); });
+    document.getElementById('restart').addEventListener('click', function () {
+      sfx('back'); gen++; clearInterval(typing); typing = null;
+      document.querySelectorAll('.glowf').forEach(function (n) { n.classList.remove('glowf'); });
+      document.body.classList.remove('in-lesson'); window.scrollTo(0, 0);
+    });
     document.getElementById('learn').addEventListener('click', function () {
       sfx('start');
       document.body.classList.add('in-lesson'); window.scrollTo(0, 0);
