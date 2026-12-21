@@ -721,7 +721,7 @@
 
     var voice = new Audio(), voiceOn = true, nextVoice = new Audio();
     voice.preload = 'auto';
-    function vsrc(k) { return 'voice/' + (k < 9 ? '0' : '') + (k + 1) + '.mp3'; }
+    function vsrc(k) { return 'voice/' + (k < 9 ? '0' : '') + (k + 1) + '.mp3?v=el1'; }
     function speak(k) {
       try { voice.pause(); } catch (e) {}
       if (!voiceOn) return;
