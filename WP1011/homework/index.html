@@ -165,6 +165,34 @@ body.side .opt{min-height:120px}
 .qarea{transition:margin .35s ease}
 body.side .qarea{margin-left:0!important;margin-right:504px!important;max-width:none!important;width:auto!important}
 @media(max-width:900px){body.side .qarea{margin-right:0!important}}
+
+.fbhead.no{background:#d5546d}
+.opt.dim{filter:none!important;background:#c3c7d2!important;color:#fff!important;text-shadow:none}
+.opt.dim .k{opacity:.5}
+.tb{display:none;background:#1f3b73;border-radius:16px;padding:14px 16px 18px;color:#fff;margin-bottom:10px;box-shadow:inset 0 0 0 4px #2c4f91,0 8px 20px rgba(20,30,80,.2);background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08),transparent 50%)}
+.tb.on{display:block}
+.tbcap{font-weight:700;color:#ffc937;font-size:17px;min-height:22px}
+.tbm{font-size:24px;font-weight:700;min-height:34px;margin:4px 0 10px;clip-path:inset(0 100% 0 0)}
+.tbm.wr{animation:wr .9s steps(24) forwards}
+.tbstage{position:relative;min-height:120px}
+.trow{display:flex;align-items:center;gap:10px;margin:10px 0;transition:opacity .4s,transform .4s}
+.trow.new{opacity:0;transform:translateX(-30px)}
+.trow .tl{width:78px;text-align:right;font-weight:700;font-size:15px;color:#cfe0ff;flex:none;white-space:nowrap}
+.tsegs{display:flex;gap:3px}
+.tsg{height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;overflow:hidden;white-space:nowrap;cursor:pointer;
+ transition:width .6s cubic-bezier(.3,1.4,.5,1),opacity .4s,background .4s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.22)}
+.tsg.b{background:#2d9da6}.tsg.o{background:#efa929}.tsg.g{background:#00b07a}
+.tsg.d{background:transparent;border:3px dashed #ffc937;color:#ffc937;box-shadow:none}
+.tsg.pop{animation:popn .5s}
+@keyframes popn{40%{transform:scale(1.25);background:#ffc937;color:#1f2340}}
+.tsg.boing{animation:boing .4s}
+@keyframes boing{30%{transform:translateY(-8px) scaleX(1.05)}60%{transform:translateY(2px)}}
+.tsg.win{animation:winp 1s 3;box-shadow:0 0 0 4px #ffc937,0 0 22px #ffc937}
+@keyframes winp{50%{transform:scale(1.12)}}
+.tbr{position:absolute;opacity:0;transition:all .5s;display:flex;align-items:center;pointer-events:none}
+.tbr i{display:block;width:14px;height:100%;border:3px solid #ffc937;border-left:none;border-radius:0 14px 14px 0}
+.tbr b{margin-left:8px;font-size:22px;color:#ffc937}
+.tbr.glow b{animation:glow 1s 2}
 </style>
 </head>
 <body>
@@ -211,7 +239,7 @@ body.side .qarea{margin-left:0!important;margin-right:504px!important;max-width:
 <div class="fb" id="fb"><div class="fbcard">
   <div class="fbhead" id="fbhead"></div>
   <div class="fbbody"><div id="again" style="display:none"></div>
-    <div class="lab">Answer explanation</div><div class="teach" id="teach"><img id="bob" src="/assets/penguin.webp" alt="Bob"><div class="bub"><span id="bubtxt"></span><button class="nx" id="bubnx" onclick="teachNext()">Next ▶</button></div></div><div id="sol"></div></div>
+    <div class="lab">Answer explanation</div><div class="teach" id="teach"><img id="bob" src="/assets/penguin.webp" alt="Bob"><div class="bub"><span id="bubtxt"></span><button class="nx" id="bubnx" onclick="teachNext()">Next ▶</button></div></div><div class="tb" id="tb"><div class="tbcap" id="tbcap"></div><div class="tbm" id="tbm"></div><div class="tbstage" id="tbstage"></div></div><div id="sol"></div></div>
   <div class="fbfoot"><button class="next" id="nextBtn" onclick="next()">Next ➜</button><button class="teachbtn" id="teachBtn" onclick="teach()">🐧 Teach me</button></div>
 </div></div>
 <div class="zoom" id="zoom" onclick="this.style.display='none'"><img id="zimg"></div>
@@ -250,8 +278,8 @@ function render(i){
 function go(d){const j=cur+d;if(j<0||j>=DATA.length)return;sfx('click');render(j)}
 function mark(oi){const q=DATA[cur];document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.ans)b.classList.add('right');else if(i===oi)b.classList.add('wrong');else b.classList.add('dim')})}
 function showFb(ok,anim){const q=DATA[cur];const h=$('fbhead');h.className='fbhead '+(ok?'ok':'no');
-  h.innerHTML=ok?'<span>Correct ✓</span><span>+1000</span>':'<span>Wrong ✗</span>';
-  $('sol').classList.remove('teaching','all');$('sol').innerHTML=solHTML(q.sol);$('teach').classList.remove('on');$('teachBtn').style.display='';
+  h.innerHTML=ok?'<span>Correct ✓</span><span>+1000</span>':'<span>Incorrect ✗</span>';
+  $('sol').classList.remove('teaching','all');$('sol').innerHTML=solHTML(q.sol);$('sol').style.display='';$('tb').classList.remove('on');$('teach').classList.remove('on');$('teachBtn').style.display='';
   $('nextBtn').textContent=Object.keys(ans).length===DATA.length?'Finish 🏁':'Next ➜';
   $('fb').classList.add('on');document.body.classList.add('side')}
 let locked=false;
@@ -308,12 +336,34 @@ function solHTML(st){const U=window.innerWidth<760?26:42;return st.map((x,i)=>{
 
 const VV=1;let tk=-1,tl=[],aud=new Audio();
 function speakNum(t){return t.replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/÷/g,' divided by ').replace(/=/g,' equals ')}
-function teach(){duck(true);sfx('whoosh');const q=DATA[cur];tl=q.bob.map((t,i)=>({s:Math.min(i-1,q.sol.length-1),t}));
- tk=-1;$('teachBtn').style.display='none';$('teach').classList.add('on');$('sol').classList.add('teaching');$('sol').classList.remove('all');teachNext()}
-function teachNext(){tk++;sfx('click');if(tk>=tl.length){stopTeach();$('teach').classList.remove('on');$('teachBtn').style.display='';$('sol').classList.remove('teaching');document.querySelectorAll('#sol .step').forEach(e=>e.classList.remove('hidden','focus'));return}
- const L=tl[tk],st=[...document.querySelectorAll('#sol .step')];const last=tk===tl.length-1;$('sol').classList.toggle('all',last);st.forEach((e,i)=>{e.classList.toggle('focus',i===L.s&&!last);e.style.display=(i===L.s||last)?'':''});if(last)confetti();
- if(st[L.s]){st[L.s].querySelectorAll('*').forEach(n=>{n.style.animation='none';n.offsetWidth;n.style.animation=''});st[L.s].scrollIntoView({behavior:'smooth',block:'nearest'})}
- $('bubtxt').textContent=L.t;$('bubnx').textContent=tk===tl.length-1?'Done ✓':'Next ▶';const b=$('bob');b.classList.remove('hop');b.offsetWidth;b.classList.add('hop');say(DATA[cur].id,tk,L.t)}
+function teach(){duck(true);sfx('whoosh');const q=DATA[cur];tl=q.bob.map((t,i)=>({s:Math.max(0,Math.min(i-1,q.sol.length-1)),t,intro:i===0}));
+ tk=-1;$('teachBtn').style.display='none';$('teach').classList.add('on');$('sol').style.display='none';$('tb').classList.add('on');$('tbstage').innerHTML='';TB={};teachNext()}
+let TB={};
+function endTeach(){stopTeach();$('teach').classList.remove('on');$('tb').classList.remove('on');$('sol').style.display='';$('teachBtn').style.display=''}
+function teachNext(){tk++;sfx('click');if(tk>=tl.length)return endTeach();
+ const L=tl[tk],last=tk===tl.length-1;drawBoard(DATA[cur].sol[L.s],L.intro);if(last){confetti();setTimeout(()=>{const a=[...document.querySelectorAll('#tbstage .tsg')].pop();a&&a.classList.add('win')},300)}
+ $('bubtxt').textContent=L.t;$('bubnx').textContent=last?'Done ✓':'Next ▶';const b=$('bob');b.classList.remove('hop');b.offsetWidth;b.classList.add('hop');say(DATA[cur].id,tk,L.t)}
+function drawBoard(st,intro){
+ const stage=$('tbstage'),U=Math.min(40,(stage.clientWidth-130)/8.5);
+ $('tbcap').textContent=intro?'Let\'s look at the bars…':st.t;
+ const m=$('tbm');m.textContent=intro?'':st.m;m.classList.remove('wr');m.offsetWidth;m.classList.add('wr');
+ const seen=new Set(),order=[];
+ st.rows.forEach(([lab,sg],ri)=>{let row=TB[lab];
+  if(!row){row=document.createElement('div');row.className='trow new';row.innerHTML='<div class="tl">'+lab+'</div><div class="tsegs"></div>';stage.appendChild(row);TB[lab]=row;requestAnimationFrame(()=>row.classList.remove('new'))}
+  stage.appendChild(row);seen.add(lab);order.push(row);
+  const box=row.querySelector('.tsegs'),old=[...box.children];
+  sg.forEach(([c,t,w],j)=>{let e=old[j];const fresh=!e;
+   if(fresh){e=document.createElement('div');e.className='tsg';e.style.width='0px';box.appendChild(e);e.onclick=()=>{sfx('click');e.classList.remove('boing');e.offsetWidth;e.classList.add('boing')}}
+   const shown=intro?'?':t;if(e.dataset.t!==shown&&!fresh){e.classList.remove('pop');e.offsetWidth;e.classList.add('pop')}
+   e.dataset.t=shown;e.textContent=shown;e.className='tsg '+c+(e.classList.contains('pop')?' pop':'');
+   setTimeout(()=>{e.style.width=(w*U)+'px'},fresh?60+j*350+ri*250:0)});
+  old.slice(sg.length).forEach(e=>{e.style.width='0px';e.style.opacity=0;setTimeout(()=>e.remove(),600)})});
+ Object.keys(TB).forEach(l=>{if(!seen.has(l)){const r=TB[l];r.classList.add('new');setTimeout(()=>r.remove(),500);delete TB[l]}});
+ let br=stage.querySelector('.tbr');if(!br){br=document.createElement('div');br.className='tbr';br.innerHTML='<i></i><b></b>';stage.appendChild(br)}
+ setTimeout(()=>{if(!st.br||intro){br.style.opacity=0;return}
+  const a=order[st.br[0]],z=order[st.br[1]];if(!a||!z)return;let right=0;order.slice(st.br[0],st.br[1]+1).forEach(r=>{const x=r.querySelector('.tsegs');right=Math.max(right,x.offsetLeft+x.scrollWidth)});
+  br.style.top=a.offsetTop+'px';br.style.height=(z.offsetTop+z.offsetHeight-a.offsetTop)+'px';br.style.left=(right+8)+'px';br.style.opacity=1;
+  const lb=br.querySelector('b');if(lb.textContent!==st.br[2]){lb.textContent=st.br[2];br.classList.remove('glow');br.offsetWidth;br.classList.add('glow')}},900+st.rows.length*300)}
 let tgen=0;function say(id,k,t){stopTeach();const g=++tgen;aud=new Audio('voice/'+id+'-'+(k+1)+'.mp3?v='+VV);aud.onerror=()=>{if(g!==tgen)return;if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(speakNum(t));u.rate=1;u.pitch=1.2;speechSynthesis.speak(u)}};aud.onended=()=>{if(g!==tgen)return;if(tk<tl.length-1)setTimeout(()=>{if(g===tgen)teachNext()},900)};aud.play().catch(()=>{})}
 function confetti(){const C=['#2c70ae','#2d9da6','#efa929','#d5546d','#9a4292','#00b07a'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%6];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}}
 function stopTeach(){tgen++;try{aud.onended=null;aud.onerror=null;aud.pause();aud.removeAttribute('src');aud.load()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
