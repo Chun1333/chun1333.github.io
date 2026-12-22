@@ -194,6 +194,16 @@ body.side .qarea{margin-left:0!important;margin-right:504px!important;max-width:
 .tbr b{margin-left:8px;font-size:22px;color:#ffc937}
 .tbr.glow b{animation:glow 1s 2}
 .tbstage:empty::after{content:'🐊';display:block;text-align:center;font-size:70px;padding-top:20px;animation:pbob 2s ease-in-out infinite}
+
+.helpbtn{position:absolute;left:14px;top:14px;z-index:3;background:#d5546d;color:#fff;font-weight:800;font-size:17px;padding:9px 16px;border-radius:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 4px 10px rgba(213,84,109,.35);animation:hb 2.4s ease-in-out infinite}
+.helpbtn:hover{transform:translateY(-2px)}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.helpov{position:fixed;inset:0;z-index:200;background:rgba(20,25,60,.6);display:none;align-items:center;justify-content:center;padding:14px}
+.helpov.on{display:flex}
+.helpbox{position:relative;width:100%;height:100%;max-width:1400px;border-radius:18px;overflow:hidden;background:#0c2257;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.helpbox iframe{width:100%;height:100%;border:0}
+.helpx{position:absolute;right:12px;top:12px;z-index:2;background:#fff;color:#1f2340;font-weight:800;font-size:15px;padding:8px 14px;border-radius:10px;box-shadow:0 3px 0 #d5d9e4}
+@media(max-width:760px){.helpbtn{font-size:14px;padding:6px 11px;left:8px;top:8px}}
 </style>
 </head>
 <body>
@@ -219,7 +229,7 @@ body.side .qarea{margin-left:0!important;margin-right:504px!important;max-width:
   </div>
   <div class="qarea">
     <div class="qnav"><button class="nav" id="prevQ" onclick="go(-1)">◀</button><div class="counter" id="counter"></div><button class="nav" id="nextQ" onclick="go(1)">▶</button></div>
-    <div class="qbox"><div id="qvis" class="vis"></div><div class="qtext" id="qtext"></div></div>
+    <div class="qbox" style="position:relative"><button class="helpbtn" onclick="openHelp()">😭 HELP!</button><div id="qvis" class="vis"></div><div class="qtext" id="qtext"></div></div>
     <div class="opts" id="opts"></div>
   </div>
 </section>
@@ -371,5 +381,7 @@ function confetti(){const C=['#2c70ae','#2d9da6','#efa929','#d5546d','#9a4292','
 function stopTeach(){tgen++;try{aud.onended=null;aud.onerror=null;aud.pause();aud.removeAttribute('src');aud.load()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}
 function zoom(src){$('zimg').src=src;$('zoom').style.display='flex'}
 </script>
+<div class="helpov" id="helpov"><div class="helpbox"><button class="helpx" onclick="closeHelp()">✕ Back to homework</button><iframe id="helpfr" title="Tutorial" allow="autoplay"></iframe></div></div>
+<script>function openHelp(){sfx&&sfx("whoosh");stopTeach&&stopTeach();const f=document.getElementById("helpfr");if(!f.src)f.src="../tutorial/";document.getElementById("helpov").classList.add("on")}function closeHelp(){const f=document.getElementById("helpfr");f.src="";f.removeAttribute("src");document.getElementById("helpov").classList.remove("on");sfx&&sfx("click")}</script>
 </body>
 </html>
